@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsalings"
+version = "0.1.0"
+description = "《数据结构与算法》课程零依赖本地 CLI/TUI 微练习刷题仓（仿 Rustlings v6）"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+dsalings = "dsalings.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dsalings*"]

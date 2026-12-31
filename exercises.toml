@@ -1,0 +1,372 @@
+[course]
+title = "数据结构与算法（DSA）"
+learn_base_url = "https://learn.hakuna.work/courses/dsa/nodes"
+slides_base_url = "https://slides.hakuna.work/courses/dsa"
+
+# =========================================================================
+# 模块 A · 计算抽象、递归与复杂度分析（L01–L02 + Quiz A，9 题）
+# =========================================================================
+
+[[exercises]]
+id = "l01_01_binary_search_bug"
+title = "修复闭区间二分查找边界 Bug"
+module = "A"
+lecture = "L01"
+slide_slug = "l01-computation-abstraction-and-recursion"
+node_id = "a04-binary-search-and-loop-invariant"
+textbook_ref = "1.3.2"
+kind = "bugfix"
+path = "exercises/01_recursion/01_binary_search_bug.py"
+solution = "solutions/01_recursion/01_binary_search_bug.py"
+check = "checks/01_recursion/01_binary_search_bug.py"
+timeout_sec = 2.0
+forbidden_calls = ["bisect"]
+hints = [
+  "【思路与不变量】0-based 闭区间 [lo, hi] 的循环不变式是：若 target 存在，它一定位于 nums[lo..hi] 内。",
+  "【关键边界坑】当区间缩到只剩一个元素（lo == hi）时，仍需要检查该元素；同时淘汰 mid 后应将其本身排除在下一轮闭区间之外。",
+  "【核心步骤】使用 while lo <= hi；命中返回 mid；nums[mid] < target 时令 lo = mid + 1；否则令 hi = mid - 1；退出循环返回 -1。",
+]
+
+[[exercises]]
+id = "l01_02_lower_bound"
+title = "补全首个 >= target 的下界二分"
+module = "A"
+lecture = "L01"
+slide_slug = "l01-computation-abstraction-and-recursion"
+node_id = "a04-binary-search-and-loop-invariant"
+textbook_ref = "1.3.2"
+kind = "skeleton"
+path = "exercises/01_recursion/02_lower_bound.py"
+solution = "solutions/01_recursion/02_lower_bound.py"
+check = "checks/01_recursion/02_lower_bound.py"
+timeout_sec = 2.0
+forbidden_calls = ["bisect"]
+hints = [
+  "【思路与不变量】在左闭右开区间 [lo, hi)（初始 lo = 0, hi = len(nums)）上维护：lo 左侧全部 < target，hi 及右侧全部 >= target。",
+  "【关键边界坑】当全部元素都小于 target 时应返回 len(nums)；nums[mid] == target 时不能立刻返回，因为左侧可能还有相同元素。",
+  "【核心步骤】while lo < hi: mid = lo + (hi - lo) // 2；若 nums[mid] < target 则 lo = mid + 1，否则 hi = mid；最终返回 lo。",
+]
+
+[[exercises]]
+id = "l01_03_recursion_base_case"
+title = "修复递归基准情形与收敛方向"
+module = "A"
+lecture = "L01"
+slide_slug = "l01-computation-abstraction-and-recursion"
+node_id = "a05-recursion-rules-and-induction"
+textbook_ref = "1.4"
+kind = "bugfix"
+path = "exercises/01_recursion/03_recursion_base_case.py"
+solution = "solutions/01_recursion/03_recursion_base_case.py"
+check = "checks/01_recursion/03_recursion_base_case.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】回顾 Weiss 递归四法则：必须有无需递归即可直接返回的基准情形（Base Case），且每次递归必须严格向基准情形推进。",
+  "【关键边界坑】power_recursive 需处理 exp == 0（返回 1）以及负数指数应抛出 ValueError；sum_digits 需用 n // 10 缩小规模而非保留 n。",
+  "【核心步骤】power_recursive: exp == 0 返回 1，否则返回 base * power_recursive(base, exp - 1)；sum_digits: n < 10 返回 n，否则返回 (n % 10) + sum_digits(n // 10)（负数先取 abs 或抛异常，按题面要求）。",
+]
+
+[[exercises]]
+id = "l01_04_fib_call_explosion"
+title = "追踪树形递归调用爆炸并记忆化"
+module = "A"
+lecture = "L01"
+slide_slug = "l01-computation-abstraction-and-recursion"
+node_id = "a07-tree-recursion-and-redundancy"
+textbook_ref = "1.4.2"
+kind = "trace"
+path = "exercises/01_recursion/04_fib_call_explosion.py"
+solution = "solutions/01_recursion/04_fib_call_explosion.py"
+check = "checks/01_recursion/04_fib_call_explosion.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】朴素斐波那契递归存在大量重叠子问题，n=15 时会触发 1973 次调用，时间复杂度达 O(2^n)。",
+  "【关键边界坑】务必在函数内部先初始化可变缓存字典（if memo is None: memo = {}），不要把 {} 写在函数默认参数里。",
+  "【核心步骤】先查 if n in memo: return memo[n]；n <= 1 返回 n；否则计算 memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo) 并返回。",
+]
+
+[[exercises]]
+id = "l01_05_tail_to_iter"
+title = "递归改写为常数空间迭代"
+module = "A"
+lecture = "L01"
+slide_slug = "l01-computation-abstraction-and-recursion"
+node_id = "a08-tail-recursion-and-iteration"
+textbook_ref = "1.4.3"
+kind = "skeleton"
+path = "exercises/01_recursion/05_tail_to_iter.py"
+solution = "solutions/01_recursion/05_tail_to_iter.py"
+check = "checks/01_recursion/05_tail_to_iter.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】CPython 不执行尾调用优化（TCO），深层递归（如 n=2000）会触发 RecursionError；应改用状态变量循环迭代。",
+  "【关键边界坑】factorial_iter(0) 应返回 1；fast_pow_iter(base, 0) 应返回 1，且利用二进制拆分把乘法次数降到 O(log exp)。",
+  "【核心步骤】fast_pow_iter：ans = 1；while exp > 0: 若 exp & 1 则 ans *= base；base *= base；exp >>= 1；返回 ans。",
+]
+
+[[exercises]]
+id = "l02_01_step_counter"
+title = "嵌套变步长循环精确步数建模"
+module = "A"
+lecture = "L02"
+slide_slug = "l02-ram-asymptotics-and-recurrences"
+node_id = "a13-five-complexity-rules-and-loops"
+textbook_ref = "2.4"
+kind = "trace"
+path = "exercises/02_complexity/01_step_counter.py"
+solution = "solutions/02_complexity/01_step_counter.py"
+check = "checks/02_complexity/01_step_counter.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】RAM 模型下，先逐层写出循环体的执行次数求和式，再提炼主阶作为 Theta 渐近界。",
+  "【关键边界坑】三角循环 j in range(i) 总次数为 0+1+...+(n-1)=n(n-1)/2；倍增循环 i = 1, 2, 4, ... (< n) 在 n <= 1 时执行 0 次。",
+  "【核心步骤】linear -> \"Theta(n)\"；triangle -> \"Theta(n^2)\"；doubling -> \"Theta(log n)\"；sqrt_loop -> \"Theta(sqrt(n))\"，并补全精确求和函数。",
+]
+
+[[exercises]]
+id = "l02_02_asymptotic_order"
+title = "常见复杂度增长阶排序与比值判别"
+module = "A"
+lecture = "L02"
+slide_slug = "l02-ram-asymptotics-and-recurrences"
+node_id = "a11-asymptotic-notations-and-limits"
+textbook_ref = "2.3"
+kind = "skeleton"
+path = "exercises/02_complexity/02_asymptotic_order.py"
+solution = "solutions/02_complexity/02_asymptotic_order.py"
+check = "checks/02_complexity/02_asymptotic_order.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】比值极限法：当 n -> ∞ 时，若 f(n)/g(n) -> 0 则 f ∈ o(g)；趋于有限正常数则 f ∈ Theta(g)；趋于 +∞ 则 f ∈ omega(g)。",
+  "【关键边界坑】区分 n log n 与 n^2，以及多项式 n^2 与指数 2^n、阶乘 n! 的增长速度差异。",
+  "【核心步骤】常见谱系从慢到快：\"1\", \"log n\", \"n\", \"n log n\", \"n^2\", \"2^n\", \"n!\"；compare_asymptotic 计算大 n 处比值序列的变化趋势。",
+]
+
+[[exercises]]
+id = "l02_03_master_theorem_classifier"
+title = "实现主定理三情形分类器"
+module = "A"
+lecture = "L02"
+slide_slug = "l02-ram-asymptotics-and-recurrences"
+node_id = "a16-master-theorem-and-boundaries"
+textbook_ref = "2.4"
+kind = "skeleton"
+path = "exercises/02_complexity/03_master_theorem_classifier.py"
+solution = "solutions/02_complexity/03_master_theorem_classifier.py"
+check = "checks/02_complexity/03_master_theorem_classifier.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】对于 T(n) = aT(n/b) + Theta(n^d)，先计算临界指数 c = log_b(a)，再比较 d 与 c。",
+  "【关键边界坑】主定理要求 a >= 1、b > 1、d >= 0；不满足时必须返回 \"invalid\"。浮点比较时使用容差 eps = 1e-9。",
+  "【核心步骤】若 d < c - eps 返回 \"case1\"；若 abs(d - c) <= eps 返回 \"case2\"；若 d > c + eps 返回 \"case3\"。",
+]
+
+[[exercises]]
+id = "quiz_a_foundations"
+title = "模块 A 综合 Quiz：峰值二分与记忆化爬楼梯"
+module = "A"
+lecture = "L02"
+slide_slug = "l02-ram-asymptotics-and-recurrences"
+node_id = "a04-binary-search-and-loop-invariant"
+textbook_ref = "1.3–2.4"
+kind = "quiz"
+path = "exercises/quizzes/quiz_a_foundations.py"
+solution = "solutions/quizzes/quiz_a_foundations.py"
+check = "checks/quizzes/quiz_a_foundations.py"
+timeout_sec = 2.0
+forbidden_calls = ["bisect"]
+hints = [
+  "【思路与不变量】find_peak_index 可在 [lo, hi] 上比较 nums[mid] 与 nums[mid + 1]：若上升则右侧必有峰值，若下降则左侧（含 mid）必有峰值。",
+  "【关键边界坑】循环条件用 while lo < hi，可保证 mid + 1 永不越界；climb_stairs_memo 的基例为 n <= 1 返回 1（或按题面 n==1 返回 1, n==2 返回 2）。",
+  "【核心步骤】climb_stairs_memo 使用内部字典缓存 memo，通过递归调用 climb_stairs_memo 保持 O(n) 调用预算与线性复杂度。",
+]
+
+# =========================================================================
+# 模块 B · 线性结构、栈队列与摊还分析（L03–L04，9 题）
+# =========================================================================
+
+[[exercises]]
+id = "l03_01_shift_direction_bug"
+title = "修复数组插入元素移位覆盖 Bug"
+module = "B"
+lecture = "L03"
+slide_slug = "l03-arrays-and-amortized-analysis"
+node_id = "b03-array-insert-delete-shifting"
+textbook_ref = "3.3.4"
+kind = "bugfix"
+path = "exercises/03_arrays/01_shift_direction_bug.py"
+solution = "solutions/03_arrays/01_shift_direction_bug.py"
+check = "checks/03_arrays/01_shift_direction_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】在定长数组 buf 的 0-based 位置 index 插入新值时，原 buf[index..size-1] 必须整体右移一格且不能丢失原值。",
+  "【关键边界坑】从左向右搬移会把 buf[index] 不断覆盖到右侧所有位置；必须逆序从右向左搬移。",
+  "【核心步骤】for j in range(size, index, -1): buf[j] = buf[j - 1]；最后写入 buf[index] = value 并返回 size + 1。",
+]
+
+[[exercises]]
+id = "l03_02_dynamic_array_grow_shrink"
+title = "补全动态数组倍增扩容与 1/4 迟滞缩容"
+module = "B"
+lecture = "L03"
+slide_slug = "l03-arrays-and-amortized-analysis"
+node_id = "b04-dynamic-array-doubling-and-shrinking"
+textbook_ref = "3.3.5"
+kind = "skeleton"
+path = "exercises/03_arrays/02_dynamic_array_grow_shrink.py"
+solution = "solutions/03_arrays/02_dynamic_array_grow_shrink.py"
+check = "checks/03_arrays/02_dynamic_array_grow_shrink.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】保持容量 capacity >= 4 与逻辑长度 size <= capacity 分离，仅在 size == capacity 时倍增扩容。",
+  "【关键边界坑】若在 size == capacity // 2 时立刻缩容，交替 append/pop 会触发 O(n) 边界抖动；应在 size <= capacity // 4 且 capacity > 4 时缩半。",
+  "【核心步骤】_resize(new_cap) 分配 [None] * new_cap，逐个搬移前 size 个元素并更新 _data 与 _capacity；空数组 pop 抛 IndexError。",
+]
+
+[[exercises]]
+id = "l03_03_amortized_copy_budget"
+title = "对比定长扩容与倍增扩容总拷贝数"
+module = "B"
+lecture = "L03"
+slide_slug = "l03-arrays-and-amortized-analysis"
+node_id = "b05-amortized-aggregate-and-accounting"
+textbook_ref = "3.3.5"
+kind = "trace"
+path = "exercises/03_arrays/03_amortized_copy_budget.py"
+solution = "solutions/03_arrays/03_amortized_copy_budget.py"
+check = "checks/03_arrays/03_amortized_copy_budget.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】每次扩容都要把当前已有 size 个元素全部拷贝进新数组；定长增量 (+10) 总拷贝呈 Theta(n^2)，倍增 (*2) 为几何级数 O(n)。",
+  "【关键边界坑】初始容量为 4，只有当 size == cap 时才扩容，且本次扩容增加的拷贝数为当时的 size（不含新插入元素本身）。",
+  "【核心步骤】若 strategy == \"linear\" 则 cap += 10；若 strategy == \"double\" 则 cap *= 2；记录 total_copies += size 和 resize_count += 1。",
+]
+
+[[exercises]]
+id = "l03_04_list_head_pop_trap"
+title = "消除 CPython list.pop(0) 的二次退化"
+module = "B"
+lecture = "L03"
+slide_slug = "l03-arrays-and-amortized-analysis"
+node_id = "b07-cpython-list-internals"
+textbook_ref = "3.3.5"
+kind = "bugfix"
+path = "exercises/03_arrays/04_list_head_pop_trap.py"
+solution = "solutions/03_arrays/04_list_head_pop_trap.py"
+check = "checks/03_arrays/04_list_head_pop_trap.py"
+timeout_sec = 2.0
+forbidden_calls = ["list.pop0", "del_index0"]
+hints = [
+  "【思路与不变量】CPython list 底层是连续指针数组，反复调用 pop(0) 每次都会搬移剩余所有元素，总复杂度退化为 Theta(n^2)。",
+  "【关键边界坑】题目要求返回按原顺序筛选出的新列表，并且不修改（或清空？见题面：清空原列表 items.clear()）原列表。",
+  "【核心步骤】直接顺序遍历 for x in items: 若 predicate(x) 则追加到 result；最后调用 items.clear() 并返回 result，时间严格 O(n)。",
+]
+
+[[exercises]]
+id = "l04_01_pointer_order_bug"
+title = "修复单链表插入断链与自环 Bug"
+module = "B"
+lecture = "L04"
+slide_slug = "l04-linked-lists-and-pointer-invariants"
+node_id = "b09-linked-list-insert-and-pointer-order"
+textbook_ref = "3.4.2–3.4.3"
+kind = "bugfix"
+path = "exercises/04_linked_lists/01_pointer_order_bug.py"
+solution = "solutions/04_linked_lists/01_pointer_order_bug.py"
+check = "checks/04_linked_lists/01_pointer_order_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】单链表插删铁律是「先连后断」：先让新节点接住原后继，再改写前驱的 next。",
+  "【关键边界坑】如果先写 node.next = new_node，再写 new_node.next = node.next，就会把 new_node.next 指向它自己造成自环并丢失原后缀。",
+  "【核心步骤】new_node.next = node.next; node.next = new_node；若 node 为 None 则抛出 ValueError。",
+]
+
+[[exercises]]
+id = "l04_02_dummy_remove_all"
+title = "修复哨兵节点按值全删漏删 Bug"
+module = "B"
+lecture = "L04"
+slide_slug = "l04-linked-lists-and-pointer-invariants"
+node_id = "b10-dummy-node-and-remove-all"
+textbook_ref = "3.4.2"
+kind = "bugfix"
+path = "exercises/04_linked_lists/02_dummy_remove_all.py"
+solution = "solutions/04_linked_lists/02_dummy_remove_all.py"
+check = "checks/04_linked_lists/02_dummy_remove_all.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】引入临时哨兵节点 dummy = ListNode(0, head) 并让 curr = dummy，消除删除头节点时的特殊分支。",
+  "【关键边界坑】命中删除 curr.next 时，curr.next 已经换成了原本的下下个节点，此时 curr 必须原地留步，否则会漏删连续目标值。",
+  "【核心步骤】if curr.next.val == target: curr.next = curr.next.next；else: curr = curr.next；最后返回 dummy.next。",
+]
+
+[[exercises]]
+id = "l04_03_reverse_inplace"
+title = "修复单链表三指针原地反转"
+module = "B"
+lecture = "L04"
+slide_slug = "l04-linked-lists-and-pointer-invariants"
+node_id = "b11-linked-list-inplace-reverse"
+textbook_ref = "3.4.3"
+kind = "bugfix"
+path = "exercises/04_linked_lists/03_reverse_inplace.py"
+solution = "solutions/04_linked_lists/03_reverse_inplace.py"
+check = "checks/04_linked_lists/03_reverse_inplace.py"
+timeout_sec = 2.0
+forbidden_calls = ["list.reverse", "reversed"]
+hints = [
+  "【思路与不变量】维护循环不变式：prev 指向已反转前缀的头，curr 指向未反转后缀的头。",
+  "【关键边界坑】在改写 curr.next = prev 之前，必须先用 nxt = curr.next 保存后继，否则后续链表会直接丢失。",
+  "【核心步骤】初始化 prev = None, curr = head；循环内依次执行 nxt = curr.next; curr.next = prev; prev = curr; curr = nxt；最后返回 prev。",
+]
+
+[[exercises]]
+id = "l04_04_merge_sorted_lists"
+title = "补全双指针原地合并两条有序链表"
+module = "B"
+lecture = "L04"
+slide_slug = "l04-linked-lists-and-pointer-invariants"
+node_id = "b12-merge-two-sorted-lists"
+textbook_ref = "3.4.3"
+kind = "skeleton"
+path = "exercises/04_linked_lists/04_merge_sorted_lists.py"
+solution = "solutions/04_linked_lists/04_merge_sorted_lists.py"
+check = "checks/04_linked_lists/04_merge_sorted_lists.py"
+timeout_sec = 2.0
+forbidden_calls = ["sorted", "list.sort"]
+hints = [
+  "【思路与不变量】使用临时哨兵 dummy 和尾指针 tail，每次将两表当前较小节点直接摘接到 tail.next（零新建数据节点）。",
+  "【关键边界坑】循环结束后，其中一条链表可能仍有剩余节点，直接 tail.next = l1 or l2 接上即可。",
+  "【核心步骤】while l1 and l2: 若 l1.val <= l2.val 则接 l1 并推进 l1，否则接 l2 并推进 l2；更新 tail = tail.next；返回 dummy.next。",
+]
+
+[[exercises]]
+id = "l04_05_floyd_cycle_entry"
+title = "补全 Floyd 快慢指针定位入环起点"
+module = "B"
+lecture = "L04"
+slide_slug = "l04-linked-lists-and-pointer-invariants"
+node_id = "b15-floyd-cycle-detection"
+textbook_ref = "3.5.2"
+kind = "skeleton"
+path = "exercises/04_linked_lists/05_floyd_cycle_entry.py"
+solution = "solutions/04_linked_lists/05_floyd_cycle_entry.py"
+check = "checks/04_linked_lists/05_floyd_cycle_entry.py"
+timeout_sec = 2.0
+forbidden_calls = ["set", "dict"]
+hints = [
+  "【思路与不变量】第一阶段 slow 走 1 步、fast 走 2 步，若存在环两者必在环内相遇；本题禁用 set/dict 以保证 O(1) 额外空间。",
+  "【关键边界坑】必须同时检查 while fast is not None and fast.next is not None；若未相遇返回 None。注意返回值是入环节点对象本身（用 is 比较）。",
+  "【核心步骤】相遇后令 ptr = head，与 slow 同步每次各走 1 步，while ptr is not slow: ptr = ptr.next; slow = slow.next；最终返回 ptr。",
+]
