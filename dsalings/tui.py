@@ -182,7 +182,7 @@ def _render_screen(
         print(f"  参考解：{cyan(ex.solution)}（可按 {bold('s')} 对比不变量与复杂度注释）")
         next_pending = state.first_pending(exercises)
         if next_pending is None:
-            print(green(bold("🎉 恭喜！当前题库已全部通关！")))
+            print(green(bold("恭喜，当前题库已全部完成。")))
         else:
             print(f"  按 {bold('n')} 进入下一题：{dim(next_pending.id)}")
     else:
@@ -210,7 +210,7 @@ def _render_screen(
     print(dim("─" * 68))
     print(
         f"{bold('h')} 提示  {bold('n')} 下一题  {bold('l')} 列表  "
-        f"{bold('r')} 重置  {bold('s')} 参考解  {bold('c')} 重跑  {bold('q')} 退出"
+        f"{bold('r')} 重置  {bold('s')} 参考解  {bold('c')} 重测  {bold('q')} 退出"
     )
     print(dim("保存文件后自动重新评测..."))
 
@@ -278,7 +278,7 @@ def run_watch_mode(
         while True:
             ex = exercises[idx]
             if watcher.poll_changed():
-                notice = "检测到文件保存，已自动重跑。"
+                notice = "检测到文件保存，已自动重新评测。"
                 result = evaluate_current()
                 _render_screen(course, exercises, ex, result, state, notice)
                 continue
@@ -292,7 +292,7 @@ def run_watch_mode(
                 print("\n已退出 dsalings，进度已保存至 .dsalings-state.json。")
                 return 0
             if key == "c":
-                notice = "已手动重跑。"
+                notice = "已手动重新评测。"
                 result = evaluate_current()
                 _render_screen(course, exercises, ex, result, state, notice)
             elif key == "h":

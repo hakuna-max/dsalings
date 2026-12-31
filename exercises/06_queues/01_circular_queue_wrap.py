@@ -54,4 +54,4 @@ if __name__ == "__main__":
     q.enqueue(40)  # 回绕到下标 0
     assert [q.dequeue(), q.dequeue(), q.dequeue()] == [20, 30, 40]
     assert q.is_empty()
-    print("示例断言通过！")
+    print("示例断言通过。")

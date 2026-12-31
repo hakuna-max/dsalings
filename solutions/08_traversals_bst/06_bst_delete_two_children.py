@@ -45,4 +45,4 @@ if __name__ == "__main__":
     root = TreeNode(5, TreeNode(3, TreeNode(2), TreeNode(4)), TreeNode(7, TreeNode(6), TreeNode(8)))
     root = bst_delete(root, 5)
     assert _inorder(root) == [2, 3, 4, 6, 7, 8]
-    print("示例断言通过！")
+    print("示例断言通过。")

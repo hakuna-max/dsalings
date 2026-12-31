@@ -38,4 +38,4 @@ if __name__ == "__main__":
     assert mf.find_median() == 1.5
     mf.add_num(3)
     assert mf.find_median() == 2.0
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -190,7 +190,7 @@ def _cmd_reset(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="dsalings",
-        description="《数据结构与算法》课程零依赖本地微练习刷题仓",
+        description="中国石油大学经济管理学院《数据结构与算法》课程本地互动练习工具",
     )
     parser.add_argument("--version", action="version", version=f"dsalings {__version__}")
     parser.add_argument("--exercise", help="Watch 模式下从指定题目 ID 开始")

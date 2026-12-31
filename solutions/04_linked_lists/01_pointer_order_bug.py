@@ -23,8 +23,8 @@ def insert_after(node: ListNode | None, new_node: ListNode | None) -> None:
 def _to_list(head: ListNode | None, limit: int = 32) -> list[int]:
     out, seen, curr = [], set(), head
     while curr is not None:
-        assert id(curr) not in seen, "检测到链表出现环路！"
-        assert len(out) < limit, "链表过长，疑似存在死循环！"
+        assert id(curr) not in seen, "检测到链表出现环路。"
+        assert len(out) < limit, "链表过长，疑似存在死循环。"
         seen.add(id(curr))
         out.append(curr.val)
         curr = curr.next
@@ -35,4 +35,4 @@ if __name__ == "__main__":
     n1 = ListNode(1, ListNode(3))
     insert_after(n1, ListNode(2))
     assert _to_list(n1) == [1, 2, 3]
-    print("示例断言通过！")
+    print("示例断言通过。")

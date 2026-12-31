@@ -34,4 +34,4 @@ if __name__ == "__main__":
     assert factorial_iter(5) == 120
     assert fast_pow_iter(2, 0) == 1
     assert fast_pow_iter(3, 5) == 243
-    print("示例断言通过！")
+    print("示例断言通过。")

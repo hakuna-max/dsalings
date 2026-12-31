@@ -28,4 +28,4 @@ def sliding_window_max(nums: list, k: int) -> list:
 if __name__ == "__main__":
     assert sliding_window_max([9, 7, 5, 3, 1], 3) == [9, 7, 5]
     assert sliding_window_max([1, 3, -1, -3, 5, 3, 6, 7], 3) == [3, 3, 5, 5, 6, 7]
-    print("示例断言通过！")
+    print("示例断言通过。")

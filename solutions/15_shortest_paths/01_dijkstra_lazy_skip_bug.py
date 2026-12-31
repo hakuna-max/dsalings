@@ -47,4 +47,4 @@ if __name__ == "__main__":
     dist, expands = dijkstra(4, g, 0)
     assert dist == [0.0, 1.0, 4.0, 3.0]
     assert expands == 4
-    print("示例断言通过！")
+    print("示例断言通过。")

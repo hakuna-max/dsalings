@@ -36,4 +36,4 @@ def _to_list(head: ListNode | None) -> list[int]:
 if __name__ == "__main__":
     head = ListNode(7, ListNode(7, ListNode(1, ListNode(7, ListNode(7, ListNode(2))))))
     assert _to_list(remove_all(head, 7)) == [1, 2]
-    print("示例断言通过！")
+    print("示例断言通过。")

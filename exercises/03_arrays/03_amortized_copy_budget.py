@@ -27,4 +27,4 @@ if __name__ == "__main__":
     print(f"n=100 定长扩容拷贝数: {lin['total_copies']}, 倍增扩容拷贝数: {dbl['total_copies']}")
     assert dbl["total_copies"] < 2 * 100
     assert lin["total_copies"] > dbl["total_copies"] * 2
-    print("示例断言通过！")
+    print("示例断言通过。")

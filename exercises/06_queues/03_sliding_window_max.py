@@ -20,7 +20,7 @@ def sliding_window_max(nums: list, k: int) -> list:
     dq: deque[int] = deque()  # 存储下标，对应值从队首到队尾递减
     result: list = []
     for i, val in enumerate(nums):
-        # TODO: 缺少剔除过期队首下标（<= i - k）的步骤！
+        # TODO: 缺少剔除过期队首下标（<= i - k）的步骤。
         while dq and nums[dq[-1]] <= val:
             dq.pop()
         dq.append(i)
@@ -32,4 +32,4 @@ def sliding_window_max(nums: list, k: int) -> list:
 if __name__ == "__main__":
     assert sliding_window_max([9, 7, 5, 3, 1], 3) == [9, 7, 5]
     assert sliding_window_max([1, 3, -1, -3, 5, 3, 6, 7], 3) == [3, 3, 5, 5, 6, 7]
-    print("示例断言通过！")
+    print("示例断言通过。")

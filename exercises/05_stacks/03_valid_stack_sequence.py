@@ -20,4 +20,4 @@ if __name__ == "__main__":
     assert validate_stack_sequences([1, 2, 3, 4, 5], [4, 5, 3, 2, 1]) is True
     assert validate_stack_sequences([1, 2, 3], [3, 1, 2]) is False
     assert validate_stack_sequences([], []) is True
-    print("示例断言通过！")
+    print("示例断言通过。")

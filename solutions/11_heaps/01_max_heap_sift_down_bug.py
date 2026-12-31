@@ -63,4 +63,4 @@ if __name__ == "__main__":
     for v in (10, 4, 8, 1, 2, 7, 9):
         h.push(v)
     assert [h.pop() for _ in range(len(h))] == [10, 9, 8, 7, 4, 2, 1]
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -48,4 +48,4 @@ if __name__ == "__main__":
     assert p is not None and len(p) == 4 and p[0] == "A" and p[-1] == "F"
     assert shortest_path_unweighted(g, "A", "A") == ["A"]
     assert shortest_path_unweighted(g, "F", "A") is None
-    print("示例断言通过！")
+    print("示例断言通过。")

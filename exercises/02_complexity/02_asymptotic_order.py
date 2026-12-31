@@ -40,4 +40,4 @@ if __name__ == "__main__":
     assert compare_asymptotic(lambda n: n, lambda n: n * n, ns) == "o"
     assert compare_asymptotic(lambda n: 3 * n + 5, lambda n: n, ns) == "Theta"
     assert compare_asymptotic(lambda n: n * math.log2(n), lambda n: n, ns) == "omega"
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -20,4 +20,4 @@ if __name__ == "__main__":
     data = [2, 0, 2, 1, 1, 0, 2, 1, 0]
     quicksort_3way(data)
     assert data == [0, 0, 0, 1, 1, 1, 2, 2, 2]
-    print("示例断言通过！")
+    print("示例断言通过。")

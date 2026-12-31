@@ -43,4 +43,4 @@ if __name__ == "__main__":
     items = [Item(2, "a"), Item(1, "x"), Item(2, "b"), Item(2, "c")]
     res = merge_sort(items)
     assert [(x.key, x.tag) for x in res] == [(1, "x"), (2, "a"), (2, "b"), (2, "c")]
-    print("示例断言通过！")
+    print("示例断言通过。")

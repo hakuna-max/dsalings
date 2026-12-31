@@ -24,7 +24,7 @@ def counting_sort_records(
     for k in range(1, max_key + 1):
         count[k] += count[k - 1]
     out: list[tuple[int, str]] = [records[0]] * len(records)
-    # TODO: 正序遍历原数组写回会翻转等值键的相对顺序，破坏稳定性！
+    # TODO: 正序遍历原数组写回会翻转等值键的相对顺序，破坏稳定性。
     for rec in records:
         k = rec[0]
         count[k] -= 1
@@ -35,4 +35,4 @@ def counting_sort_records(
 if __name__ == "__main__":
     recs = [(2, "a"), (1, "x"), (2, "b"), (1, "y"), (2, "c")]
     assert counting_sort_records(recs, 2) == [(1, "x"), (1, "y"), (2, "a"), (2, "b"), (2, "c")]
-    print("示例断言通过！")
+    print("示例断言通过。")

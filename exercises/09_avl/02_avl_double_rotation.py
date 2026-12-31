@@ -74,4 +74,4 @@ if __name__ == "__main__":
     assert root.val == 20 and root.height == 1
     assert root.left is not None and root.left.val == 10
     assert root.right is not None and root.right.val == 30
-    print("示例断言通过！")
+    print("示例断言通过。")

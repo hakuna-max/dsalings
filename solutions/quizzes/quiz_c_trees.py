@@ -102,4 +102,4 @@ if __name__ == "__main__":
         idx.add_price(p)
     assert idx.root is not None and idx.root.height == 2
     assert idx.query_range(25, 60) == [30, 40, 50, 60]
-    print("示例断言通过！")
+    print("示例断言通过。")

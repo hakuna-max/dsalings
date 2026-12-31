@@ -97,4 +97,4 @@ if __name__ == "__main__":
         t.insert(x)
     assert t.root is not None and t.root.height == 2
     assert t.contains(25) and not t.contains(99)
-    print("示例断言通过！")
+    print("示例断言通过。")

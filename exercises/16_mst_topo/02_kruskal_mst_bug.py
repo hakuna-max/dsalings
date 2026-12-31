@@ -1,4 +1,4 @@
-"""[改错] L16 · 修复 Kruskal 未判同连通分量导致成环 Bug
+"""[改错] L16 · 修复 Kruskal 未判同连通分量导致成环缺陷
 
 讲次：L16 · 教材：9.5.3
 讲义：https://learn.hakuna.work/courses/dsa/nodes/f19-kruskal-mst-algorithm
@@ -47,7 +47,7 @@ def kruskal_mst(
     chosen: list[tuple[int, int, int]] = []
     total = 0
     for u, v, w in sorted_edges:
-        # TODO: 直接按权贪心取前 n - 1 条边会成环并使原图不连通！请用 _DSU 判环避环。
+        # TODO: 直接按权贪心取前 n - 1 条边会成环并使原图不连通。请用 _DSU 判环避环。
         chosen.append((u, v, w))
         total += w
         if len(chosen) == n - 1:
@@ -62,4 +62,4 @@ if __name__ == "__main__":
     edges = [(0, 1, 1), (0, 2, 2), (1, 2, 3), (2, 3, 10)]
     res = kruskal_mst(4, edges)
     assert res is not None and res[0] == 13 and len(res[1]) == 3
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -22,4 +22,4 @@ def is_bipartite(n: int, edges: list[tuple[int, int]]) -> bool:
 if __name__ == "__main__":
     assert is_bipartite(4, [(0, 1), (1, 2), (2, 3), (3, 0)]) is True
     assert is_bipartite(3, [(0, 1), (1, 2), (2, 0)]) is False
-    print("示例断言通过！")
+    print("示例断言通过。")

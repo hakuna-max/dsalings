@@ -32,4 +32,4 @@ def has_directed_cycle(n: int, edges: list[tuple[int, int]]) -> bool:
 if __name__ == "__main__":
     assert has_directed_cycle(4, [(0, 1), (0, 2), (1, 3), (2, 3)]) is False
     assert has_directed_cycle(3, [(0, 1), (1, 2), (2, 0)]) is True
-    print("示例断言通过！")
+    print("示例断言通过。")

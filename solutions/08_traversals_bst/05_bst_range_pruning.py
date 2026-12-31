@@ -38,4 +38,4 @@ if __name__ == "__main__":
     root = TreeNode(10, TreeNode(5, TreeNode(2), TreeNode(7)), TreeNode(15, TreeNode(12), TreeNode(20)))
     assert range_query(root, 6, 15) == [7, 10, 12, 15]
     assert range_query(root, 100, 200) == []
-    print("示例断言通过！")
+    print("示例断言通过。")

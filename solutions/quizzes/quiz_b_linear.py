@@ -74,4 +74,4 @@ if __name__ == "__main__":
     cache.put(3, 30)
     assert cache.get(2) == -1
     assert cache.get(3) == 30
-    print("示例断言通过！")
+    print("示例断言通过。")

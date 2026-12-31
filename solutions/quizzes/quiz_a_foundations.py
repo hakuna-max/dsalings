@@ -37,4 +37,4 @@ if __name__ == "__main__":
     assert find_peak_index([1, 2, 3, 1]) == 2
     assert climb_stairs_memo(0) == 1
     assert climb_stairs_memo(5) == 8
-    print("示例断言通过！")
+    print("示例断言通过。")

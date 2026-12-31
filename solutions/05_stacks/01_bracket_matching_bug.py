@@ -24,4 +24,4 @@ if __name__ == "__main__":
     assert is_valid_brackets("([)]") is False
     assert is_valid_brackets("())") is False
     assert is_valid_brackets("(()") is False
-    print("示例断言通过！")
+    print("示例断言通过。")

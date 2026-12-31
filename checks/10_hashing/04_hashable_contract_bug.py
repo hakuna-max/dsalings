@@ -33,7 +33,7 @@ def verify(mod, _target_path) -> None:
         try:
             setattr(k1, attr, val)
             raise CheckFailure(
-                f"OrderKey.{attr} 允许被原地修改，可能造成字典幽灵键",
+                f"OrderKey.{attr} 允许被原地修改，可能导致字典键定位失效",
                 "请使用 @dataclass(frozen=True) 或覆写 __setattr__ 保证键对象不可变。",
             )
         except AttributeError:

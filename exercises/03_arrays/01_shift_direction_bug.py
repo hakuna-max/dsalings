@@ -1,4 +1,4 @@
-"""[改错] L03 · 修复数组插入元素移位覆盖 Bug
+"""[改错] L03 · 修复数组插入元素移位覆盖缺陷
 
 讲次：L03 · 教材：3.3.4
 讲义：https://learn.hakuna.work/courses/dsa/nodes/b03-array-insert-delete-shifting
@@ -14,7 +14,7 @@
 def insert_at(buf, size: int, index: int, value):
     if index < 0 or index > size or size >= len(buf):
         raise IndexError("插入下标越界或数组已满")
-    # TODO: 下面的搬移方向存在经典覆盖 Bug，请修复。
+    # TODO: 下面的搬移方向存在经典覆盖缺陷，请修复。
     for j in range(index, size):
         buf[j + 1] = buf[j]
     buf[index] = value
@@ -26,4 +26,4 @@ if __name__ == "__main__":
     new_size = insert_at(arr, 4, 1, 99)
     assert new_size == 5
     assert arr == [10, 99, 20, 30, 40]
-    print("示例断言通过！")
+    print("示例断言通过。")

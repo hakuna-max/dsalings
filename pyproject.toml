@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dsalings"
 version = "0.1.0"
-description = "《数据结构与算法》课程零依赖本地 CLI/TUI 微练习刷题仓（仿 Rustlings v6）"
+description = "中国石油大学经济管理学院《数据结构与算法》课程零依赖本地 CLI/TUI 互动练习仓库"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []

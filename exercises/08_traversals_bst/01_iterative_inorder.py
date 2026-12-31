@@ -27,4 +27,4 @@ if __name__ == "__main__":
     root = TreeNode(4, TreeNode(2, TreeNode(1), TreeNode(3)), TreeNode(5))
     assert inorder_iterative(root) == [1, 2, 3, 4, 5]
     assert inorder_iterative(None) == []
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -33,4 +33,4 @@ if __name__ == "__main__":
     data = [12, 3, 19, 7, 1, 15, 3]
     heapsort(data)
     assert data == [1, 3, 3, 7, 12, 15, 19]
-    print("示例断言通过！")
+    print("示例断言通过。")

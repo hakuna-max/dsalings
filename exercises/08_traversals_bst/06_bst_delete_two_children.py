@@ -1,4 +1,4 @@
-"""[改错] L08 · 修复 BST 双子节点删除漏删后继节点 Bug
+"""[改错] L08 · 修复 BST 双子节点删除漏删后继节点缺陷
 
 讲次：L08 · 教材：5.4.2
 讲义：https://learn.hakuna.work/courses/dsa/nodes/c16-bst-deletion-three-cases
@@ -34,7 +34,7 @@ def bst_delete(root: TreeNode | None, key: int) -> TreeNode | None:
         while succ.left is not None:
             succ = succ.left
         root.val = succ.val
-        # TODO: 复制中序后继的值后，忘记从右子树中删除该后继节点！
+        # TODO: 复制中序后继的值后，忘记从右子树中删除该后继节点。
     return root
 
 
@@ -48,4 +48,4 @@ if __name__ == "__main__":
     root = TreeNode(5, TreeNode(3, TreeNode(2), TreeNode(4)), TreeNode(7, TreeNode(6), TreeNode(8)))
     root = bst_delete(root, 5)
     assert _inorder(root) == [2, 3, 4, 6, 7, 8]
-    print("示例断言通过！")
+    print("示例断言通过。")

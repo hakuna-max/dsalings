@@ -36,4 +36,4 @@ if __name__ == "__main__":
     assert eval_rpn(["10", "3", "-"]) == 7
     assert eval_rpn(["13", "5", "/"]) == 2
     assert eval_rpn(["-7", "2", "/"]) == -3
-    print("示例断言通过！")
+    print("示例断言通过。")

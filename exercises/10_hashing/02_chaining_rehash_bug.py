@@ -1,4 +1,4 @@
-"""[改错] L10 · 修复拉链法扩容只加空桶未重哈希 Bug
+"""[改错] L10 · 修复拉链法扩容只加空桶未重哈希缺陷
 
 讲次：L10 · 教材：6.3.3
 讲义：https://learn.hakuna.work/courses/dsa/nodes/d04-load-factor-and-dynamic-rehashing
@@ -35,7 +35,7 @@ class ChainingHashTable:
         return hash(key) % self._capacity
 
     def _rehash(self, new_capacity: int) -> None:
-        # TODO: 此处仅在末尾追加了空桶，未对旧键按新容量重新哈希！
+        # TODO: 此处仅在末尾追加了空桶，未对旧键按新容量重新哈希。
         extra = new_capacity - self._capacity
         self._buckets.extend([] for _ in range(extra))
         self._capacity = new_capacity
@@ -73,5 +73,5 @@ if __name__ == "__main__":
     for i in range(20):
         ht.put(f"k{i}", i)
     for i in range(20):
-        assert ht.get(f"k{i}") == i, f"扩容后丢失键 k{i}！"
-    print("示例断言通过！")
+        assert ht.get(f"k{i}") == i, f"扩容后丢失键 k{i}。"
+    print("示例断言通过。")

@@ -1,4 +1,4 @@
-"""[改错] L01 · 修复闭区间二分查找边界 Bug
+"""[改错] L01 · 修复闭区间二分查找边界缺陷
 
 讲次：L01 · 教材：1.3.2
 讲义：https://learn.hakuna.work/courses/dsa/nodes/a04-binary-search-and-loop-invariant
@@ -13,7 +13,7 @@
 def binary_search(nums: list[int], target: int) -> int:
     lo = 0
     hi = len(nums) - 1
-    # TODO: 下面的循环条件与边界更新存在经典 Bug，请修复。
+    # TODO: 下面的循环条件与边界更新存在经典逻辑缺陷，请修复。
     while lo < hi:
         mid = lo + (hi - lo) // 2
         if nums[mid] == target:
@@ -32,4 +32,4 @@ if __name__ == "__main__":
     assert binary_search([1, 3, 5, 7, 9], 1) == 0
     assert binary_search([1, 3, 5, 7, 9], 9) == 4
     assert binary_search([1, 3, 5, 7, 9], 4) == -1
-    print("示例断言通过！")
+    print("示例断言通过。")

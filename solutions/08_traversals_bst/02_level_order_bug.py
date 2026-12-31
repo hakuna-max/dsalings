@@ -38,4 +38,4 @@ def level_order(root: TreeNode | None) -> list[list[int]]:
 if __name__ == "__main__":
     root = TreeNode(1, TreeNode(2, TreeNode(4)), TreeNode(3, None, TreeNode(5)))
     assert level_order(root) == [[1], [2, 3], [4, 5]]
-    print("示例断言通过！")
+    print("示例断言通过。")

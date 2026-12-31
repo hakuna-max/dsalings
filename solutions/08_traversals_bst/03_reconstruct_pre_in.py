@@ -40,4 +40,4 @@ if __name__ == "__main__":
     assert root is not None and root.val == 3
     assert root.left is not None and root.left.val == 9
     assert root.right is not None and root.right.left is not None and root.right.left.val == 15
-    print("示例断言通过！")
+    print("示例断言通过。")

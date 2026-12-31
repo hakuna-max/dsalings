@@ -4,7 +4,9 @@ Checks:
 1. Manifest integrity: unique IDs, valid kind, 3 non-empty hints, files exist.
 2. Initial exercises: every file in `exercises/` must FAIL without harness_error.
 3. Reference solutions: every file in `solutions/` must PASS full 2-layer checks.
-4. Optional `--graph <graph.yaml>`: cross-check node_id / module / lecture /
+4. Academic expression lint: forbid Chinese exclamation marks, draft-doubt leaks,
+   and colloquial/training-tone terms across student-visible files.
+5. Optional `--graph <graph.yaml>`: cross-check node_id / module / lecture /
    slide_slug / textbook_ref against learn-platform's graph.yaml (pure stdlib).
 """
 
@@ -22,6 +24,31 @@ if str(REPO_ROOT) not in sys.path:
 from dsalings.manifest import VALID_KINDS, load_manifest  # noqa: E402
 from dsalings.runner import run_exercise  # noqa: E402
 from dsalings.terminal import init_terminal  # noqa: E402
+
+
+_ACADEMIC_BANNED_RE = re.compile(
+    r"！|刷题|刷绿|手写|铁律|教学坑|边界坑|幽灵键|守门员|拽回|塞进|"
+    r"倾倒|倒进去|彻底消除|均摊|速查|踩坑|🎉|见题面"
+)
+
+
+def _check_academic_style(root: Path) -> list[str]:
+    targets = [root / "README.md", root / "pyproject.toml", root / "exercises.toml"]
+    for folder in ("dsalings", "exercises", "solutions", "checks"):
+        targets.extend(sorted((root / folder).rglob("*.py")))
+
+    issues: list[str] = []
+    for path in targets:
+        if not path.exists():
+            continue
+        rel = path.relative_to(root).as_posix()
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            m = _ACADEMIC_BANNED_RE.search(line)
+            if m:
+                issues.append(f"[academic] {rel}:{lineno} 命中禁用表述 {m.group(0)!r}")
+            if path.name == "exercises.toml" and "？" in line:
+                issues.append(f"[academic] {rel}:{lineno} hints/元数据含中文疑问号 '？'")
+    return issues
 
 
 def _parse_graph_nodes(graph_path: Path) -> dict[str, dict[str, str]]:
@@ -71,7 +98,15 @@ def main(argv: list[str] | None = None) -> int:
         for err in errors:
             print(f"ERROR: {err}")
         return 1
-    print(f"[1/3] 元数据完整性：{len(exercises)}/{len(exercises)} 通过")
+    print(f"[1/4] 元数据完整性：{len(exercises)}/{len(exercises)} 通过")
+
+    # 1b. Academic expression lint
+    academic_issues = _check_academic_style(REPO_ROOT)
+    if academic_issues:
+        for err in academic_issues:
+            print(f"ERROR: {err}")
+        return 1
+    print("[academic] 学术表达规范检查：0 项违规")
 
     # 2. Optional graph.yaml cross-check
     graph_checked = 0
@@ -111,13 +146,13 @@ def main(argv: list[str] | None = None) -> int:
     for ex in exercises:
         res = run_exercise(REPO_ROOT, ex)
         if res.passed:
-            errors.append(f"[initial] {ex.id} 初始题竟然通过了校验！")
+            errors.append(f"[initial] {ex.id} 初始题通过了校验，期望失败")
         elif res.stage == "harness_error":
             errors.append(f"[initial] {ex.id} 触发内部运行器错误：{res.message} | {res.detail}")
         else:
             init_fail_ok += 1
             print(f"  INIT-FAIL OK  {ex.id:<30} [{res.stage}] ({res.duration_ms} ms)")
-    print(f"[2/3] 初始题必失败校验：{init_fail_ok}/{len(exercises)} 通过")
+    print(f"[2/4] 初始题必失败校验：{init_fail_ok}/{len(exercises)} 通过")
 
     # 4. Reference solutions must PASS cleanly
     sol_pass_ok = 0
@@ -131,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             sol_pass_ok += 1
             print(f"  SOL-PASS  OK  {ex.id:<30} ({res.duration_ms} ms)")
-    print(f"[3/3] 参考解必通过校验：{sol_pass_ok}/{len(exercises)} 通过")
+    print(f"[3/4] 参考解必通过校验：{sol_pass_ok}/{len(exercises)} 通过")
 
     if errors:
         print("\n校验失败详情：")
@@ -139,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: {err}")
         return 1
 
-    print("\n全部校验通过！")
+    print("\n全部校验通过。")
     return 0
 
 

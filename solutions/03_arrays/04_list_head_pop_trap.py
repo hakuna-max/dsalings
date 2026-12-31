@@ -18,4 +18,4 @@ if __name__ == "__main__":
     evens = drain_and_filter(data, lambda x: x % 2 == 0)
     assert evens == [2, 4, 6]
     assert data == []
-    print("示例断言通过！")
+    print("示例断言通过。")

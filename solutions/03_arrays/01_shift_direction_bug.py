@@ -19,4 +19,4 @@ if __name__ == "__main__":
     new_size = insert_at(arr, 4, 1, 99)
     assert new_size == 5
     assert arr == [10, 99, 20, 30, 40]
-    print("示例断言通过！")
+    print("示例断言通过。")

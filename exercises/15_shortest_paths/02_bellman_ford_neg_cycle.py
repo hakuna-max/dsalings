@@ -7,7 +7,7 @@
 1. bellman_ford(n, edges, src) -> list[float] | None：
    edges 元素为 (u, v, w)（允许负权）。对全图边松弛 n - 1 轮后做第 n 轮检测：
    若存在从 src 可达的负权环，返回 None；否则返回最短距离列表（不可达为 math.inf）。
-   （注意：不可达的负权环不应触发返回 None！浮点松弛请使用容差 eps = 1e-12。）
+   （注意：不可达的负权环不应触发返回 None。浮点松弛请使用容差 eps = 1e-12。）
 2. has_fx_arbitrage(currencies, rates) -> bool：
    rates 元素为 (base, quote, rate)，表示 1 单位 base 可换 rate 单位 quote。
    利用 -math.log(rate) 转化为是否存在负权环（乘积 > 1 即存在套利机会）。
@@ -39,4 +39,4 @@ if __name__ == "__main__":
     assert bellman_ford(3, [(0, 1, 4), (1, 2, -2), (0, 2, 5)], 0) == [0.0, 4.0, 2.0]
     assert bellman_ford(2, [(0, 1, -1), (1, 0, -1)], 0) is None
     assert has_fx_arbitrage(["USD", "EUR", "GBP"], [("USD", "EUR", 0.9), ("EUR", "GBP", 0.9), ("GBP", "USD", 1.3)]) is True
-    print("示例断言通过！")
+    print("示例断言通过。")

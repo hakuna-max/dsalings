@@ -89,7 +89,7 @@ class OpenAddressingTable:
             if slot is None:
                 return False
             if slot is not _TOMBSTONE and slot == key:
-                # TODO: 直接置 None 会截断后续碰撞键的探测链！请改用墓碑标记。
+                # TODO: 直接置 None 会截断后续碰撞键的探测链。请改用墓碑标记。
                 self._keys[idx] = None
                 self._vals[idx] = None
                 self._size -= 1
@@ -106,4 +106,4 @@ if __name__ == "__main__":
     t.put(17, "c")
     assert t.delete(9) is True
     assert t.get(17) == "c"
-    print("示例断言通过！")
+    print("示例断言通过。")

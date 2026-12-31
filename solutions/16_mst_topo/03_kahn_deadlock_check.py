@@ -36,4 +36,4 @@ if __name__ == "__main__":
         [0, 2, 1, 3],
     )
     assert kahn_toposort(3, [(0, 1), (1, 2), (2, 0)]) is None
-    print("示例断言通过！")
+    print("示例断言通过。")

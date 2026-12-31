@@ -33,4 +33,4 @@ if __name__ == "__main__":
     wheel = BOMNode("车轮总成", 20.0, [(screw, 4)])
     bike = BOMNode("自行车", 100.0, [(wheel, 2), (screw, 6)])
     assert abs(total_bom_cost(bike) - 147.0) < 1e-9
-    print("示例断言通过！")
+    print("示例断言通过。")

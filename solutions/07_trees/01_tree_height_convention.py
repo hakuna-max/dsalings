@@ -36,4 +36,4 @@ if __name__ == "__main__":
     leaf = TreeNode(1)
     assert tree_height(leaf) == 0
     assert node_depth(leaf, 1) == 0
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -23,4 +23,4 @@ def radix_sort_lsd(nums: list[int]) -> list[int]:
 if __name__ == "__main__":
     assert radix_sort_lsd([]) == []
     assert radix_sort_lsd([170, 45, 75, 90, 802, 24, 2, 66]) == [2, 24, 45, 66, 75, 90, 170, 802]
-    print("示例断言通过！")
+    print("示例断言通过。")

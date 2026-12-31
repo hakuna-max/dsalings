@@ -74,4 +74,4 @@ if __name__ == "__main__":
     dq.append_right(3)
     assert [dq.pop_left(), dq.pop_right(), dq.pop_left()] == [1, 3, 2]
     assert len(dq) == 0
-    print("示例断言通过！")
+    print("示例断言通过。")

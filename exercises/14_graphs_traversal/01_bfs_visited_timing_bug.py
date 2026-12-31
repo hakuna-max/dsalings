@@ -22,7 +22,7 @@ def bfs_traverse(adj: dict[int, list[int]], start: int) -> tuple[list[int], int]
     order: list[int] = []
     while q:
         u = q.popleft()
-        # TODO: 出队时才标记 visited，会导致公共邻居被多个前驱重复入队！
+        # TODO: 出队时才标记 visited，会导致公共邻居被多个前驱重复入队。
         if u in visited:
             continue
         visited.add(u)
@@ -38,5 +38,5 @@ if __name__ == "__main__":
     # 菱形无向图：节点 3 是 1 和 2 的公共邻居
     g = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}
     order, enq = bfs_traverse(g, 0)
-    assert len(order) == 4 and enq == 4, f"入队次数应为 4，实际为 {enq}！"
-    print("示例断言通过！")
+    assert len(order) == 4 and enq == 4, f"入队次数应为 4，实际为 {enq}。"
+    print("示例断言通过。")

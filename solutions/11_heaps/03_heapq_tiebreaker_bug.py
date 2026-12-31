@@ -37,4 +37,4 @@ if __name__ == "__main__":
     assert pq.pop() == {"id": "urgent"}
     assert pq.pop() == {"id": "a"}
     assert pq.pop() == {"id": "b"}
-    print("示例断言通过！")
+    print("示例断言通过。")

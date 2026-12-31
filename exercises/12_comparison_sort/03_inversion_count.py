@@ -20,4 +20,4 @@ if __name__ == "__main__":
     assert count_inversions([1, 2, 3, 4]) == 0
     assert count_inversions([4, 3, 2, 1]) == 6
     assert count_inversions([2, 4, 1, 3, 5]) == 3
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -24,4 +24,4 @@ if __name__ == "__main__":
     shifts = insertion_sort_with_shifts(data)
     assert data == [1, 2, 3, 4]
     assert shifts == 3
-    print("示例断言通过！")
+    print("示例断言通过。")

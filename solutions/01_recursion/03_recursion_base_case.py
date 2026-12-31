@@ -26,4 +26,4 @@ if __name__ == "__main__":
     assert power_recursive(3, 4) == 81
     assert sum_digits(0) == 0
     assert sum_digits(12045) == 12
-    print("示例断言通过！")
+    print("示例断言通过。")

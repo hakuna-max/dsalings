@@ -53,4 +53,4 @@ if __name__ == "__main__":
     assert len(da) == 5 and da.capacity == 8
     assert da.pop() == 4
     assert da.capacity == 8  # 仍有 4 个元素，不应缩容（防抖动）
-    print("示例断言通过！")
+    print("示例断言通过。")

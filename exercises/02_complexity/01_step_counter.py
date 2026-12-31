@@ -49,4 +49,4 @@ if __name__ == "__main__":
     assert steps_triangle(5) == 10
     assert steps_doubling(16) == 4
     assert steps_sqrt(10) == 4
-    print("示例断言通过！提示：运行 dsalings 核对全部边界与渐近类。")
+    print("示例断言通过。提示：运行 dsalings 核对全部边界与渐近类。")

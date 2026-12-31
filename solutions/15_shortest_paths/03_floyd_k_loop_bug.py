@@ -40,4 +40,4 @@ if __name__ == "__main__":
     edges = [(0, 3, 1), (3, 2, 1), (2, 1, 1), (0, 1, 100)]
     d = floyd_warshall(4, edges)
     assert d is not None and d[0][1] == 3.0
-    print("示例断言通过！")
+    print("示例断言通过。")

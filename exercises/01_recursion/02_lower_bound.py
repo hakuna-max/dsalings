@@ -21,4 +21,4 @@ if __name__ == "__main__":
     assert lower_bound([1, 2, 2, 2, 5], 3) == 4
     assert lower_bound([1, 2, 2, 2, 5], 0) == 0
     assert lower_bound([1, 2, 2, 2, 5], 9) == 5
-    print("示例断言通过！")
+    print("示例断言通过。")

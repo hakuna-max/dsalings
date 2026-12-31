@@ -17,10 +17,10 @@ def is_valid_brackets(s: str) -> bool:
         if ch in opens:
             stack.append(ch)
         elif ch in pairs:
-            # TODO: 缺少空栈判断，直接 pop 会引发 IndexError！
+            # TODO: 缺少空栈判断，直接 pop 会引发 IndexError。
             if stack.pop() != pairs[ch]:
                 return False
-    # TODO: 遍历结束后直接返回 True，漏判了未闭合的左括号！
+    # TODO: 遍历结束后直接返回 True，漏判了未闭合的左括号。
     return True
 
 
@@ -30,4 +30,4 @@ if __name__ == "__main__":
     assert is_valid_brackets("([)]") is False
     assert is_valid_brackets("())") is False
     assert is_valid_brackets("(()") is False
-    print("示例断言通过！")
+    print("示例断言通过。")

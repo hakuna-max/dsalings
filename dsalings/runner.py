@@ -113,7 +113,7 @@ def main():
     emit({
         "passed": True,
         "stage": "passed",
-        "message": "双层校验全部通过！",
+        "message": "双层校验全部通过。",
         "detail": "",
         "stdout": buf_out.getvalue(),
         "stderr": buf_err.getvalue(),

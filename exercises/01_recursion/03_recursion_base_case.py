@@ -6,7 +6,7 @@
 要求：
 - power_recursive(base, exp)：计算整数幂 base^exp（exp >= 0）；exp < 0 时抛出 ValueError。
 - sum_digits(n)：返回非负整数 n 的各位数字之和；n < 0 时抛出 ValueError。
-- 两者均须使用合法递归（基准情形 + 严格向基准收敛）。
+- 两者均须使用合法递归（基准情形 + 严格向基准情形收敛）。
 """
 
 
@@ -27,4 +27,4 @@ if __name__ == "__main__":
     assert power_recursive(3, 4) == 81
     assert sum_digits(0) == 0
     assert sum_digits(12045) == 12
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -23,4 +23,4 @@ if __name__ == "__main__":
     assert fib_memo(0) == 0
     assert fib_memo(1) == 1
     assert fib_memo(10) == 55
-    print("示例断言通过！")
+    print("示例断言通过。")

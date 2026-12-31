@@ -37,7 +37,7 @@ def update_height(node: AVLNode) -> None:
 def balance_factor(node: AVLNode | None) -> int:
     if node is None:
         return 0
-    # TODO: 课程口径为 height(left) - height(right)，此处符号写反！
+    # TODO: 课程口径为 height(left) - height(right)，此处符号写反。
     return node_height(node.right) - node_height(node.left)
 
 
@@ -47,7 +47,7 @@ def rotate_right(z: AVLNode) -> AVLNode:
     t2 = y.right
     y.right = z
     z.left = t2
-    # TODO: 必须先更新低层的 z，再更新高层的 y！
+    # TODO: 必须先更新低层的 z，再更新高层的 y。
     update_height(y)
     update_height(z)
     return y
@@ -59,7 +59,7 @@ def rotate_left(z: AVLNode) -> AVLNode:
     t2 = y.left
     y.left = z
     z.right = t2
-    # TODO: 必须先更新低层的 z，再更新高层的 y！
+    # TODO: 必须先更新低层的 z，再更新高层的 y。
     update_height(y)
     update_height(z)
     return y
@@ -74,4 +74,4 @@ if __name__ == "__main__":
     assert root.val == 2 and root.height == 1
     assert root.left is not None and root.left.height == 0
     assert root.right is not None and root.right.height == 0
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -1,4 +1,4 @@
-"""[改错] L04 · 修复哨兵节点按值全删漏删 Bug
+"""[改错] L04 · 修复哨兵节点按值全删漏删缺陷
 
 讲次：L04 · 教材：3.4.2
 讲义：https://learn.hakuna.work/courses/dsa/nodes/b10-dummy-node-and-remove-all
@@ -23,7 +23,7 @@ def remove_all(head: ListNode | None, target: int) -> ListNode | None:
     while curr.next is not None:
         if curr.next.val == target:
             curr.next = curr.next.next
-        # TODO: 删除节点后无条件推进 curr，会导致连续命中目标值时漏删！
+        # TODO: 删除节点后无条件推进 curr，会导致连续命中目标值时漏删。
         curr = curr.next
     return dummy.next
 
@@ -39,4 +39,4 @@ def _to_list(head: ListNode | None) -> list[int]:
 if __name__ == "__main__":
     head = ListNode(7, ListNode(7, ListNode(1, ListNode(7, ListNode(7, ListNode(2))))))
     assert _to_list(remove_all(head, 7)) == [1, 2]
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -23,4 +23,4 @@ if __name__ == "__main__":
     assert classify_master(4, 2, 1) == "case1"  # 叶节点主导
     assert classify_master(2, 2, 2) == "case3"  # 根节点主导
     assert classify_master(0, 2, 1) == "invalid"
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -1,4 +1,4 @@
-"""[改错] L06 · 修复双栈队列提前倾倒破坏 FIFO 顺序
+"""[改错] L06 · 修复双栈队列提前转移破坏 FIFO 顺序
 
 讲次：L06 · 教材：4.3.3
 讲义：https://learn.hakuna.work/courses/dsa/nodes/b27-two-stack-queue-amortized
@@ -19,7 +19,7 @@ class TwoStackQueue:
         return len(self._in_stack) + len(self._out_stack)
 
     def _transfer(self) -> None:
-        # TODO: 未检查 _out_stack 是否为空，会提前倾倒并打乱 FIFO 顺序！
+        # TODO: 未检查 _out_stack 是否为空，会提前转移并破坏 FIFO 顺序。
         while self._in_stack:
             self._out_stack.append(self._in_stack.pop())
 
@@ -47,4 +47,4 @@ if __name__ == "__main__":
     q.enqueue(3)
     assert q.dequeue() == 2
     assert q.dequeue() == 3
-    print("示例断言通过！")
+    print("示例断言通过。")

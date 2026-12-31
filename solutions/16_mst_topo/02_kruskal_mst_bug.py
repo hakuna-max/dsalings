@@ -57,4 +57,4 @@ if __name__ == "__main__":
     edges = [(0, 1, 1), (0, 2, 2), (1, 2, 3), (2, 3, 10)]
     res = kruskal_mst(4, edges)
     assert res is not None and res[0] == 13 and len(res[1]) == 3
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -29,4 +29,4 @@ if __name__ == "__main__":
     assert detect_cycle_entry(n1) is n2
     n4.next = None
     assert detect_cycle_entry(n1) is None
-    print("示例断言通过！")
+    print("示例断言通过。")

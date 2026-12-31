@@ -7,16 +7,16 @@ import ast
 from .diagnostics import CheckFailure
 
 _RULE_DESCRIPTIONS = {
-    "bisect": "本题旨在手写实现二分查找与循环不变式，请勿导入或使用 bisect 模块。",
-    "collections.deque": "本题旨在手写实现线性结构或避免依赖内置双端队列，请勿使用 collections.deque。",
-    "collections.OrderedDict": "本题旨在手写哈希表 + 双向链表实现 O(1) LRU，请勿使用 collections.OrderedDict。",
-    "heapq": "本题旨在手写实现堆结构或核心操作，请勿导入或使用 heapq 模块。",
-    "sorted": "本题旨在手写实现相关算法，请勿调用内置函数 sorted()。",
-    "reversed": "本题旨在原地操作或手写反转，请勿调用内置函数 reversed()。",
+    "bisect": "本题旨在自主实现二分查找与循环不变式，请勿导入或使用 bisect 模块。",
+    "collections.deque": "本题旨在自主实现线性结构或避免依赖内置双端队列，请勿使用 collections.deque。",
+    "collections.OrderedDict": "本题旨在自主实现哈希表 + 双向链表实现 O(1) LRU，请勿使用 collections.OrderedDict。",
+    "heapq": "本题旨在自主实现堆结构或核心操作，请勿导入或使用 heapq 模块。",
+    "sorted": "本题旨在自主实现相关算法，请勿调用内置函数 sorted()。",
+    "reversed": "本题旨在原地操作或自主实现反转，请勿调用内置函数 reversed()。",
     "set": "本题要求 O(1) 额外空间（如双指针法），请勿使用 set()。",
     "dict": "本题要求 O(1) 额外空间（如双指针法），请勿使用 dict()。",
-    "list.sort": "本题旨在手写实现排序逻辑，请勿调用 .sort() 方法。",
-    "list.reverse": "本题旨在手写原地指针反转，请勿调用 .reverse() 方法。",
+    "list.sort": "本题旨在自主实现排序逻辑，请勿调用 .sort() 方法。",
+    "list.reverse": "本题旨在自主实现原地指针反转，请勿调用 .reverse() 方法。",
     "list.pop0": "检测到 .pop(0)：CPython list 头部删除为 O(n) 移位操作，请改用线性策略。",
     "del_index0": "检测到 del obj[0]：CPython list 头部删除为 O(n) 移位操作，请改用线性策略。",
 }

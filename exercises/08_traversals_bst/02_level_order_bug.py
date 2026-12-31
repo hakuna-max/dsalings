@@ -25,7 +25,7 @@ def level_order(root: TreeNode | None) -> list[list[int]]:
         return []
     q: deque[TreeNode] = deque([root])
     result: list[list[int]] = []
-    # TODO: 未在每层开始时锁定 level_size = len(q)，导致所有节点混入同一层！
+    # TODO: 未在每层开始时锁定 level_size = len(q)，导致所有节点混入同一层。
     level: list[int] = []
     while q:
         node = q.popleft()
@@ -41,4 +41,4 @@ def level_order(root: TreeNode | None) -> list[list[int]]:
 if __name__ == "__main__":
     root = TreeNode(1, TreeNode(2, TreeNode(4)), TreeNode(3, None, TreeNode(5)))
     assert level_order(root) == [[1], [2, 3], [4, 5]]
-    print("示例断言通过！")
+    print("示例断言通过。")

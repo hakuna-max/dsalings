@@ -1,7 +1,7 @@
 """参考解：L10 · 拉链法哈希表与动态重哈希
 
 扩容后必须重新分配桶数组并将所有已有键值对按新容量重新计算桶索引。
-均摊时间复杂度：put / get / delete 均为 O(1)；空间复杂度：O(n)。
+摊还时间复杂度：put / get / delete 均为 O(1)；空间复杂度：O(n)。
 """
 
 from __future__ import annotations
@@ -68,5 +68,5 @@ if __name__ == "__main__":
     for i in range(20):
         ht.put(f"k{i}", i)
     for i in range(20):
-        assert ht.get(f"k{i}") == i, f"扩容后丢失键 k{i}！"
-    print("示例断言通过！")
+        assert ht.get(f"k{i}") == i, f"扩容后丢失键 k{i}。"
+    print("示例断言通过。")

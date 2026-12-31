@@ -56,4 +56,4 @@ if __name__ == "__main__":
     assert len(da) == 5 and da.capacity == 8
     assert da.pop() == 4
     assert da.capacity == 8
-    print("示例断言通过！")
+    print("示例断言通过。")

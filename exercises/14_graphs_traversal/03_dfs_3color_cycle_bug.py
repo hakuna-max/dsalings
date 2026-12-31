@@ -14,7 +14,7 @@ def has_directed_cycle(n: int, edges: list[tuple[int, int]]) -> bool:
     for u, v in edges:
         adj[u].append(v)
 
-    # TODO: 二色 visited 把“已完成节点”也判作环路，会误判菱形 DAG！请改为三色法。
+    # TODO: 二色 visited 把“已完成节点”也判作环路，会误判菱形 DAG。请改为三色法。
     visited: set[int] = set()
 
     def dfs(u: int) -> bool:
@@ -34,7 +34,7 @@ def has_directed_cycle(n: int, edges: list[tuple[int, int]]) -> bool:
 
 
 if __name__ == "__main__":
-    # 菱形 DAG（无环！）：0 -> 1, 0 -> 2, 1 -> 3, 2 -> 3
+    # 菱形 DAG（无环。）：0 -> 1, 0 -> 2, 1 -> 3, 2 -> 3
     assert has_directed_cycle(4, [(0, 1), (0, 2), (1, 3), (2, 3)]) is False
     assert has_directed_cycle(3, [(0, 1), (1, 2), (2, 0)]) is True
-    print("示例断言通过！")
+    print("示例断言通过。")

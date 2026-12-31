@@ -44,4 +44,4 @@ if __name__ == "__main__":
     assert right_child_index(2, 5) is None
     assert last_non_leaf_index(5) == 1
     assert cbt_height(0) == -1 and cbt_height(8) == 3
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -35,4 +35,4 @@ if __name__ == "__main__":
     a = ListNode(1, ListNode(3, ListNode(5)))
     b = ListNode(2, ListNode(3, ListNode(6)))
     assert _to_list(merge_two_lists(a, b)) == [1, 2, 3, 3, 5, 6]
-    print("示例断言通过！")
+    print("示例断言通过。")

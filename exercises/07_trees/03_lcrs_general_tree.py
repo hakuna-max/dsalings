@@ -25,7 +25,7 @@ class LCRSNode:
 
 
 def lcrs_size(root: LCRSNode | None) -> int:
-    # TODO: 统计以 root 为根的多叉树节点数（注意：不要把 root.next_sibling 算进 root 的子树！）
+    # TODO: 统计以 root 为根的多叉树节点数（注意：不要把 root.next_sibling 算进 root 的子树。）
     raise NotImplementedError("请补全 lcrs_size")
 
 
@@ -44,4 +44,4 @@ if __name__ == "__main__":
     assert lcrs_size(n1) == 5
     assert lcrs_height(n1) == 2
     assert lcrs_height(None) == -1
-    print("示例断言通过！")
+    print("示例断言通过。")

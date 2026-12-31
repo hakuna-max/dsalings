@@ -9,7 +9,7 @@ slides_base_url = "https://slides.hakuna.work/courses/dsa"
 
 [[exercises]]
 id = "l01_01_binary_search_bug"
-title = "修复闭区间二分查找边界 Bug"
+title = "修复闭区间二分查找边界缺陷"
 module = "A"
 lecture = "L01"
 slide_slug = "l01-computation-abstraction-and-recursion"
@@ -23,7 +23,7 @@ timeout_sec = 2.0
 forbidden_calls = ["bisect"]
 hints = [
   "【思路与不变量】0-based 闭区间 [lo, hi] 的循环不变式是：若 target 存在，它一定位于 nums[lo..hi] 内。",
-  "【关键边界坑】当区间缩到只剩一个元素（lo == hi）时，仍需要检查该元素；同时淘汰 mid 后应将其本身排除在下一轮闭区间之外。",
+  "【关键边界条件】当区间缩到只剩一个元素（lo == hi）时，仍需要检查该元素；同时淘汰 mid 后应将其本身排除在下一轮闭区间之外。",
   "【核心步骤】使用 while lo <= hi；命中返回 mid；nums[mid] < target 时令 lo = mid + 1；否则令 hi = mid - 1；退出循环返回 -1。",
 ]
 
@@ -43,7 +43,7 @@ timeout_sec = 2.0
 forbidden_calls = ["bisect"]
 hints = [
   "【思路与不变量】在左闭右开区间 [lo, hi)（初始 lo = 0, hi = len(nums)）上维护：lo 左侧全部 < target，hi 及右侧全部 >= target。",
-  "【关键边界坑】当全部元素都小于 target 时应返回 len(nums)；nums[mid] == target 时不能立刻返回，因为左侧可能还有相同元素。",
+  "【关键边界条件】当全部元素都小于 target 时应返回 len(nums)；nums[mid] == target 时不能立刻返回，因为左侧可能还有相同元素。",
   "【核心步骤】while lo < hi: mid = lo + (hi - lo) // 2；若 nums[mid] < target 则 lo = mid + 1，否则 hi = mid；最终返回 lo。",
 ]
 
@@ -63,13 +63,13 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】回顾 Weiss 递归四法则：必须有无需递归即可直接返回的基准情形（Base Case），且每次递归必须严格向基准情形推进。",
-  "【关键边界坑】power_recursive 需处理 exp == 0（返回 1）以及负数指数应抛出 ValueError；sum_digits 需用 n // 10 缩小规模而非保留 n。",
+  "【关键边界条件】power_recursive 需处理 exp == 0（返回 1）以及负数指数应抛出 ValueError；sum_digits 需用 n // 10 缩小规模而非保留 n。",
   "【核心步骤】power_recursive: exp == 0 返回 1，否则返回 base * power_recursive(base, exp - 1)；sum_digits: n < 10 返回 n，否则返回 (n % 10) + sum_digits(n // 10)（负数先取 abs 或抛异常，按题面要求）。",
 ]
 
 [[exercises]]
 id = "l01_04_fib_call_explosion"
-title = "追踪树形递归调用爆炸并记忆化"
+title = "追踪树形递归指数级冗余调用并记忆化"
 module = "A"
 lecture = "L01"
 slide_slug = "l01-computation-abstraction-and-recursion"
@@ -83,7 +83,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】朴素斐波那契递归存在大量重叠子问题，n=15 时会触发 1973 次调用，时间复杂度达 O(2^n)。",
-  "【关键边界坑】务必在函数内部先初始化可变缓存字典（if memo is None: memo = {}），不要把 {} 写在函数默认参数里。",
+  "【关键边界条件】务必在函数内部先初始化可变缓存字典（if memo is None: memo = {}），不要把 {} 写在函数默认参数里。",
   "【核心步骤】先查 if n in memo: return memo[n]；n <= 1 返回 n；否则计算 memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo) 并返回。",
 ]
 
@@ -103,7 +103,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】CPython 不执行尾调用优化（TCO），深层递归（如 n=2000）会触发 RecursionError；应改用状态变量循环迭代。",
-  "【关键边界坑】factorial_iter(0) 应返回 1；fast_pow_iter(base, 0) 应返回 1，且利用二进制拆分把乘法次数降到 O(log exp)。",
+  "【关键边界条件】factorial_iter(0) 应返回 1；fast_pow_iter(base, 0) 应返回 1，且利用二进制拆分把乘法次数降到 O(log exp)。",
   "【核心步骤】fast_pow_iter：ans = 1；while exp > 0: 若 exp & 1 则 ans *= base；base *= base；exp >>= 1；返回 ans。",
 ]
 
@@ -123,7 +123,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】RAM 模型下，先逐层写出循环体的执行次数求和式，再提炼主阶作为 Theta 渐近界。",
-  "【关键边界坑】三角循环 j in range(i) 总次数为 0+1+...+(n-1)=n(n-1)/2；倍增循环 i = 1, 2, 4, ... (< n) 在 n <= 1 时执行 0 次。",
+  "【关键边界条件】三角循环 j in range(i) 总次数为 0+1+...+(n-1)=n(n-1)/2；倍增循环 i = 1, 2, 4, ... (< n) 在 n <= 1 时执行 0 次。",
   "【核心步骤】linear -> \"Theta(n)\"；triangle -> \"Theta(n^2)\"；doubling -> \"Theta(log n)\"；sqrt_loop -> \"Theta(sqrt(n))\"，并补全精确求和函数。",
 ]
 
@@ -143,7 +143,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】比值极限法：当 n -> ∞ 时，若 f(n)/g(n) -> 0 则 f ∈ o(g)；趋于有限正常数则 f ∈ Theta(g)；趋于 +∞ 则 f ∈ omega(g)。",
-  "【关键边界坑】区分 n log n 与 n^2，以及多项式 n^2 与指数 2^n、阶乘 n! 的增长速度差异。",
+  "【关键边界条件】区分 n log n 与 n^2，以及多项式 n^2 与指数 2^n、阶乘 n! 的增长速度差异。",
   "【核心步骤】常见谱系从慢到快：\"1\", \"log n\", \"n\", \"n log n\", \"n^2\", \"2^n\", \"n!\"；compare_asymptotic 计算大 n 处比值序列的变化趋势。",
 ]
 
@@ -163,7 +163,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】对于 T(n) = aT(n/b) + Theta(n^d)，先计算临界指数 c = log_b(a)，再比较 d 与 c。",
-  "【关键边界坑】主定理要求 a >= 1、b > 1、d >= 0；不满足时必须返回 \"invalid\"。浮点比较时使用容差 eps = 1e-9。",
+  "【关键边界条件】主定理要求 a >= 1、b > 1、d >= 0；不满足时必须返回 \"invalid\"。浮点比较时使用容差 eps = 1e-9。",
   "【核心步骤】若 d < c - eps 返回 \"case1\"；若 abs(d - c) <= eps 返回 \"case2\"；若 d > c + eps 返回 \"case3\"。",
 ]
 
@@ -183,7 +183,7 @@ timeout_sec = 2.0
 forbidden_calls = ["bisect"]
 hints = [
   "【思路与不变量】find_peak_index 可在 [lo, hi] 上比较 nums[mid] 与 nums[mid + 1]：若上升则右侧必有峰值，若下降则左侧（含 mid）必有峰值。",
-  "【关键边界坑】循环条件用 while lo < hi，可保证 mid + 1 永不越界；climb_stairs_memo 的基例为 n <= 1 返回 1（或按题面 n==1 返回 1, n==2 返回 2）。",
+  "【关键边界条件】循环条件用 while lo < hi，可保证 mid + 1 永不越界；climb_stairs_memo 的基准情形为 n <= 1 返回 1（故 n == 2 时返回 2）。",
   "【核心步骤】climb_stairs_memo 使用内部字典缓存 memo，通过递归调用 climb_stairs_memo 保持 O(n) 调用预算与线性复杂度。",
 ]
 
@@ -193,7 +193,7 @@ hints = [
 
 [[exercises]]
 id = "l03_01_shift_direction_bug"
-title = "修复数组插入元素移位覆盖 Bug"
+title = "修复数组插入元素移位覆盖缺陷"
 module = "B"
 lecture = "L03"
 slide_slug = "l03-arrays-and-amortized-analysis"
@@ -207,7 +207,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】在定长数组 buf 的 0-based 位置 index 插入新值时，原 buf[index..size-1] 必须整体右移一格且不能丢失原值。",
-  "【关键边界坑】从左向右搬移会把 buf[index] 不断覆盖到右侧所有位置；必须逆序从右向左搬移。",
+  "【关键边界条件】从左向右搬移会把 buf[index] 不断覆盖到右侧所有位置；必须逆序从右向左搬移。",
   "【核心步骤】for j in range(size, index, -1): buf[j] = buf[j - 1]；最后写入 buf[index] = value 并返回 size + 1。",
 ]
 
@@ -227,7 +227,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】保持容量 capacity >= 4 与逻辑长度 size <= capacity 分离，仅在 size == capacity 时倍增扩容。",
-  "【关键边界坑】若在 size == capacity // 2 时立刻缩容，交替 append/pop 会触发 O(n) 边界抖动；应在 size <= capacity // 4 且 capacity > 4 时缩半。",
+  "【关键边界条件】若在 size == capacity // 2 时立刻缩容，交替 append/pop 会触发 O(n) 边界抖动；应在 size <= capacity // 4 且 capacity > 4 时缩半。",
   "【核心步骤】_resize(new_cap) 分配 [None] * new_cap，逐个搬移前 size 个元素并更新 _data 与 _capacity；空数组 pop 抛 IndexError。",
 ]
 
@@ -247,7 +247,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】每次扩容都要把当前已有 size 个元素全部拷贝进新数组；定长增量 (+10) 总拷贝呈 Theta(n^2)，倍增 (*2) 为几何级数 O(n)。",
-  "【关键边界坑】初始容量为 4，只有当 size == cap 时才扩容，且本次扩容增加的拷贝数为当时的 size（不含新插入元素本身）。",
+  "【关键边界条件】初始容量为 4，只有当 size == cap 时才扩容，且本次扩容增加的拷贝数为当时的 size（不含新插入元素本身）。",
   "【核心步骤】若 strategy == \"linear\" 则 cap += 10；若 strategy == \"double\" 则 cap *= 2；记录 total_copies += size 和 resize_count += 1。",
 ]
 
@@ -267,13 +267,13 @@ timeout_sec = 2.0
 forbidden_calls = ["list.pop0", "del_index0"]
 hints = [
   "【思路与不变量】CPython list 底层是连续指针数组，反复调用 pop(0) 每次都会搬移剩余所有元素，总复杂度退化为 Theta(n^2)。",
-  "【关键边界坑】题目要求返回按原顺序筛选出的新列表，并且不修改（或清空？见题面：清空原列表 items.clear()）原列表。",
+  "【关键边界条件】题目要求返回按原顺序筛选出的新列表，题目要求返回按原顺序筛选出的新列表，同时调用 items.clear() 清空传入的原列表。",
   "【核心步骤】直接顺序遍历 for x in items: 若 predicate(x) 则追加到 result；最后调用 items.clear() 并返回 result，时间严格 O(n)。",
 ]
 
 [[exercises]]
 id = "l04_01_pointer_order_bug"
-title = "修复单链表插入断链与自环 Bug"
+title = "修复单链表插入断链与自环缺陷"
 module = "B"
 lecture = "L04"
 slide_slug = "l04-linked-lists-and-pointer-invariants"
@@ -286,14 +286,14 @@ check = "checks/04_linked_lists/01_pointer_order_bug.py"
 timeout_sec = 2.0
 forbidden_calls = []
 hints = [
-  "【思路与不变量】单链表插删铁律是「先连后断」：先让新节点接住原后继，再改写前驱的 next。",
-  "【关键边界坑】如果先写 node.next = new_node，再写 new_node.next = node.next，就会把 new_node.next 指向它自己造成自环并丢失原后缀。",
+  "【思路与不变量】单链表插删的基本原则是「先连后断」：先让新节点接住原后继，再改写前驱的 next。",
+  "【关键边界条件】如果先写 node.next = new_node，再写 new_node.next = node.next，就会把 new_node.next 指向它自己造成自环并丢失原后缀。",
   "【核心步骤】new_node.next = node.next; node.next = new_node；若 node 为 None 则抛出 ValueError。",
 ]
 
 [[exercises]]
 id = "l04_02_dummy_remove_all"
-title = "修复哨兵节点按值全删漏删 Bug"
+title = "修复哨兵节点按值全删漏删缺陷"
 module = "B"
 lecture = "L04"
 slide_slug = "l04-linked-lists-and-pointer-invariants"
@@ -307,7 +307,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】引入临时哨兵节点 dummy = ListNode(0, head) 并让 curr = dummy，消除删除头节点时的特殊分支。",
-  "【关键边界坑】命中删除 curr.next 时，curr.next 已经换成了原本的下下个节点，此时 curr 必须原地留步，否则会漏删连续目标值。",
+  "【关键边界条件】命中删除 curr.next 时，curr.next 已经换成了原本的下下个节点，此时 curr 必须原地留步，否则会漏删连续目标值。",
   "【核心步骤】if curr.next.val == target: curr.next = curr.next.next；else: curr = curr.next；最后返回 dummy.next。",
 ]
 
@@ -327,7 +327,7 @@ timeout_sec = 2.0
 forbidden_calls = ["list.reverse", "reversed"]
 hints = [
   "【思路与不变量】维护循环不变式：prev 指向已反转前缀的头，curr 指向未反转后缀的头。",
-  "【关键边界坑】在改写 curr.next = prev 之前，必须先用 nxt = curr.next 保存后继，否则后续链表会直接丢失。",
+  "【关键边界条件】在改写 curr.next = prev 之前，必须先用 nxt = curr.next 保存后继，否则后续链表会直接丢失。",
   "【核心步骤】初始化 prev = None, curr = head；循环内依次执行 nxt = curr.next; curr.next = prev; prev = curr; curr = nxt；最后返回 prev。",
 ]
 
@@ -347,7 +347,7 @@ timeout_sec = 2.0
 forbidden_calls = ["sorted", "list.sort"]
 hints = [
   "【思路与不变量】使用临时哨兵 dummy 和尾指针 tail，每次将两表当前较小节点直接摘接到 tail.next（零新建数据节点）。",
-  "【关键边界坑】循环结束后，其中一条链表可能仍有剩余节点，直接 tail.next = l1 or l2 接上即可。",
+  "【关键边界条件】循环结束后，其中一条链表可能仍有剩余节点，直接 tail.next = l1 or l2 接上即可。",
   "【核心步骤】while l1 and l2: 若 l1.val <= l2.val 则接 l1 并推进 l1，否则接 l2 并推进 l2；更新 tail = tail.next；返回 dummy.next。",
 ]
 
@@ -367,7 +367,7 @@ timeout_sec = 2.0
 forbidden_calls = ["set", "dict"]
 hints = [
   "【思路与不变量】第一阶段 slow 走 1 步、fast 走 2 步，若存在环两者必在环内相遇；本题禁用 set/dict 以保证 O(1) 额外空间。",
-  "【关键边界坑】必须同时检查 while fast is not None and fast.next is not None；若未相遇返回 None。注意返回值是入环节点对象本身（用 is 比较）。",
+  "【关键边界条件】必须同时检查 while fast is not None and fast.next is not None；若未相遇返回 None。注意返回值是入环节点对象本身（用 is 比较）。",
   "【核心步骤】相遇后令 ptr = head，与 slow 同步每次各走 1 步，while ptr is not slow: ptr = ptr.next; slow = slow.next；最终返回 ptr。",
 ]
 
@@ -391,7 +391,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】栈中保存尚未闭合的左括号；遇到右括号时，必须与栈顶（最近的左括号）配对。",
-  "【关键边界坑】括号匹配有三类典型错误：1) 空栈遇右括号；2) 左右括号类型错配；3) 遍历结束栈仍非空。",
+  "【关键边界条件】括号匹配有三类典型错误：1) 空栈遇右括号；2) 左右括号类型错配；3) 遍历结束栈仍非空。",
   "【核心步骤】遇到右括号时先检查 if not stack or stack.pop() != pairs[ch]: return False；遍历结束后返回 not stack。",
 ]
 
@@ -411,7 +411,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】LIFO 栈导致二元表达式 `lhs op rhs` 中后压入的 rhs 会先被弹出。",
-  "【关键边界坑】减法与除法不满足交换律；另外 Python 的 `//` 对负数向下取整，本题要求向零截断，应使用 `int(lhs / rhs)`。",
+  "【关键边界条件】减法与除法不满足交换律；另外 Python 的 `//` 对负数向下取整，本题要求向零截断，应使用 `int(lhs / rhs)`。",
   "【核心步骤】rhs = stack.pop(); lhs = stack.pop()；再按 lhs - rhs、int(lhs / rhs) 等顺序计算并压回结果栈。",
 ]
 
@@ -431,7 +431,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】模拟入栈过程：按 pushed 顺序逐个压栈，只要栈顶等于当前期望出栈元素 popped[j]，就贪心地立即弹出。",
-  "【关键边界坑】必须使用 while（而非 if）连续弹出栈顶匹配的多个元素；若两序列长度不等，直接返回 False。",
+  "【关键边界条件】必须使用 while（而非 if）连续弹出栈顶匹配的多个元素；若两序列长度不等，直接返回 False。",
   "【核心步骤】for x in pushed: stack.append(x); while stack and j < len(popped) and stack[-1] == popped[j]: stack.pop(); j += 1；返回 j == len(popped)。",
 ]
 
@@ -451,7 +451,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】维护一个存下标的单调栈，使对应元素从栈底到栈顶非递增；每个下标最多入栈和出栈各一次，故总时间 O(n)。",
-  "【关键边界坑】本题要求严格更大的元素（nums[i] > nums[stack[-1]]），相等时不应弹出；未找到的位置保留默认值 -1。",
+  "【关键边界条件】本题要求严格更大的元素（nums[i] > nums[stack[-1]]），相等时不应弹出；未找到的位置保留默认值 -1。",
   "【核心步骤】while stack and nums[i] > nums[stack[-1]]: idx = stack.pop(); ans[idx] = nums[i]；然后 stack.append(i)。",
 ]
 
@@ -470,14 +470,14 @@ check = "checks/06_queues/01_circular_queue_wrap.py"
 timeout_sec = 2.0
 forbidden_calls = ["collections.deque", "list.pop0", "del_index0"]
 hints = [
-  "【思路与不变量】用定长数组 _data、队首指针 _head 和当前元素个数 _size 共同描述队列，彻底消除队空与队满二义性。",
-  "【关键边界坑】入队写入位置为 (_head + _size) % _capacity；出队时需先保存值并清空槽位（None），再推进 _head = (_head + 1) % _capacity。",
+  "【思路与不变量】用定长数组 _data、队首指针 _head 和当前元素个数 _size 共同描述队列，消除队空与队满二义性。",
+  "【关键边界条件】入队写入位置为 (_head + _size) % _capacity；出队时需先保存值并清空槽位（None），再推进 _head = (_head + 1) % _capacity。",
   "【核心步骤】队满时 enqueue 抛 OverflowError；队空时 dequeue / peek 抛 IndexError；所有操作严格 O(1)。",
 ]
 
 [[exercises]]
 id = "l06_02_two_stack_queue_bug"
-title = "修复双栈队列提前倾倒破坏 FIFO 顺序"
+title = "修复双栈队列提前转移破坏 FIFO 顺序"
 module = "B"
 lecture = "L06"
 slide_slug = "l06-queues-circular-and-deque"
@@ -490,8 +490,8 @@ check = "checks/06_queues/02_two_stack_queue_bug.py"
 timeout_sec = 2.0
 forbidden_calls = ["collections.deque", "list.pop0", "del_index0"]
 hints = [
-  "【思路与不变量】_in_stack 承接新入队元素，_out_stack 的栈顶永远是最早入队但尚未出队的元素。",
-  "【关键边界坑】如果 _out_stack 非空时仍把 _in_stack 倒进去，新元素会被压在旧元素上方，立刻破坏 FIFO 顺序并毁掉摊还 O(1)。",
+  "【思路与不变量】_in_stack 承接新入队元素，_out_stack 的栈顶始终是最早入队但尚未出队的元素。",
+  "【关键边界条件】如果 _out_stack 非空时仍将 _in_stack 转移至 _out_stack，新元素会被压在旧元素上方，破坏 FIFO 顺序并破坏摊还 O(1) 上界。",
   "【核心步骤】在 _transfer() 中加上前提：if not self._out_stack: while self._in_stack: self._out_stack.append(self._in_stack.pop())。",
 ]
 
@@ -511,7 +511,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】双端队列中存放下标，且对应数值从队首到队尾严格递减，同时所有下标均须落在当前窗口 [i - k + 1, i] 内。",
-  "【关键边界坑】在严格递减序列中，队尾永远不会弹出旧元素，如果忘记剔除过期队首 dq[0] <= i - k，队首会一直滞留历史最大值。",
+  "【关键边界条件】在严格递减序列中，队尾不会弹出旧元素，如果忘记剔除过期队首 dq[0] <= i - k，队首会一直滞留历史最大值。",
   "【核心步骤】每轮循环在入队 i 之前（或之后记录答案前）执行：while dq and dq[0] <= i - k: dq.popleft()。",
 ]
 
@@ -531,13 +531,13 @@ timeout_sec = 2.0
 forbidden_calls = ["collections.deque", "list.pop0", "del_index0"]
 hints = [
   "【思路与不变量】使用永久头哨兵 _head 与永久尾哨兵 _tail（空表时 _head.next is _tail 且 _tail.prev is _head），所有插删均无空表特判。",
-  "【关键边界坑】向两个相邻节点 (left_node, right_node) 中间插入新节点时，必须同步更新 4 条指针；摘除节点时同样维护前驱后继双向一致。",
+  "【关键边界条件】向两个相邻节点 (left_node, right_node) 中间插入新节点时，必须同步更新 4 条指针；摘除节点时同样维护前驱后继双向一致。",
   "【核心步骤】提炼内部辅助方法 _insert_between(val, pred, succ) 和 _unlink(node)，四个双端操作均可一行复用，严格 O(1)。",
 ]
 
 [[exercises]]
 id = "quiz_b_linear"
-title = "模块 B 综合 Quiz：手写 O(1) LRU 缓存"
+title = "模块 B 综合 Quiz：自主实现 O(1) LRU 缓存"
 module = "B"
 lecture = "L06"
 slide_slug = "l06-queues-circular-and-deque"
@@ -551,7 +551,7 @@ timeout_sec = 2.0
 forbidden_calls = ["collections.OrderedDict", "collections.deque", "list.pop0"]
 hints = [
   "【思路与不变量】哈希表 dict 维护 key -> 节点 的 O(1) 定位；双哨兵双向链表按最近使用顺序排列（例如队首最新、队尾最旧）。",
-  "【关键边界坑】put(key, value) 命中已有键时需原地更新 value 并移至最近使用端，不可增加缓存长度；超出容量时既要摘除最旧节点也要从 dict 中删除其 key。",
+  "【关键边界条件】put(key, value) 命中已有键时需原地更新 value 并移至最近使用端，不可增加缓存长度；超出容量时既要摘除最旧节点也要从 dict 中删除其 key。",
   "【核心步骤】复用 _remove(node) 与 _push_front(node)：get 命中时移到队首；put 满容量时弹出 _tail.prev 并 del self._map[evicted.key]。",
 ]
 
@@ -575,7 +575,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】课程统一口径：路径长度计边的数量；空树高度 -1，叶节点高度 0，根节点深度 0，层号从第 1 层起算。",
-  "【关键边界坑】若空树高度误返回 0，会导致叶节点高度变成 1（错把节点数当边数）；若根节点初始深度传 1，整棵树深度都会偏大 1。",
+  "【关键边界条件】若空树高度误返回 0，会导致叶节点高度变成 1（错把节点数当边数）；若根节点初始深度传 1，整棵树深度都会偏大 1。",
   "【核心步骤】tree_height(None) 返回 -1，其余返回 1 + max(hL, hR)；node_depth 从 depth=0 开始向下递归，未找到返回 -1。",
 ]
 
@@ -595,7 +595,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】0-based 下标下，节点 i 的父节点与左右孩子有严格代数映射，同时需要区分越界情形（返回 None 或 -1）。",
-  "【关键边界坑】根节点 i == 0 无父节点（返回 None）；左/右孩子下标 >= n 时不存在（返回 None）；n <= 1 时无非叶节点（返回 -1）；空树高度 -1。",
+  "【关键边界条件】根节点 i == 0 无父节点（返回 None）；左/右孩子下标 >= n 时不存在（返回 None）；n <= 1 时无非叶节点（返回 -1）；空树高度 -1。",
   "【核心步骤】parent = (i - 1) // 2；left = 2 * i + 1；right = 2 * i + 2；last_non_leaf = n // 2 - 1；cbt_height = n.bit_length() - 1（n == 0 时返回 -1）。",
 ]
 
@@ -615,7 +615,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】LCRS 中，first_child 指针表示深度 +1 的下一代长子，next_sibling 指针表示深度不变的同辈兄弟。",
-  "【关键边界坑】计算高度时，切忌对 next_sibling 也加 1！只有沿 first_child 向下走才增加树高。",
+  "【关键边界条件】计算高度时，切忌对 next_sibling 也加 1。只有沿 first_child 向下走才增加树高。",
   "【核心步骤】lcrs_size(node) = 1 + size(first_child) + size(next_sibling)；lcrs_height(root) 返回单节点 0，遍历其所有孩子求 max(1 + lcrs_height(child))。",
 ]
 
@@ -635,7 +635,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】每个装配节点的总成本 = 本节点加工/自身单价 unit_cost + Σ (用量 qty × 子组件总成本)。",
-  "【关键边界坑】子组件自身可能又是包含下一级零件的装配体，因此不能只乘子组件的 unit_cost，而必须递归调用 total_bom_cost(child)。",
+  "【关键边界条件】子组件自身可能又是包含下一级零件的装配体，因此不能只乘子组件的 unit_cost，而必须递归调用 total_bom_cost(child)。",
   "【核心步骤】total = root.unit_cost；for child, qty in root.children: total += qty * total_bom_cost(child)；返回 total。",
 ]
 
@@ -655,7 +655,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】模拟系统调用栈：沿左链一路压栈直到 None，弹出栈顶即完成左子树访问（访问当前节点），随后转向右子树。",
-  "【关键边界坑】深达 1500 层的偏斜树会触发 CPython RecursionError，本题必须用显式栈迭代实现。",
+  "【关键边界条件】深达 1500 层的偏斜树会触发 CPython RecursionError，本题必须用显式栈迭代实现。",
   "【核心步骤】while curr is not None or stack: while curr: stack.append(curr); curr = curr.left；curr = stack.pop(); out.append(curr.val); curr = curr.right。",
 ]
 
@@ -675,7 +675,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】BFS 按层分组的关键是在每层开始时冻结当前队列长度 level_size = len(q)，确保本轮循环只弹出该层节点。",
-  "【关键边界坑】若直接写 while q: 而不锁定 level_size，新入队的下一层节点会与本层混入同一个列表。",
+  "【关键边界条件】若直接写 while q: 而不锁定 level_size，新入队的下一层节点会与本层混入同一个列表。",
   "【核心步骤】在 while q: 内先 level_size = len(q)，再用 for _ in range(level_size): 弹出节点收集到 level 并将其非空左右孩子入队。",
 ]
 
@@ -695,7 +695,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】前序序列首元素即当前子树根节点；在中序序列中定位根节点下标可精确划分左右子树节点数 left_size。",
-  "【关键边界坑】每次在 inorder 中线性查找根下标并切片拷贝子数组会导致 O(n^2)；应预先构建哈希表 in_pos = {v: i for i, v in enumerate(inorder)} 并传递下标区间。",
+  "【关键边界条件】每次在 inorder 中线性查找根下标并切片拷贝子数组会导致 O(n^2)；应预先构建哈希表 in_pos = {v: i for i, v in enumerate(inorder)} 并传递下标区间。",
   "【核心步骤】build(pre_l, pre_r, in_l, in_r)：root_val = preorder[pre_l]；mid = in_pos[root_val]；left_size = mid - in_l，分别递归构建左 [pre_l+1, pre_l+left_size] 与右子树。",
 ]
 
@@ -715,7 +715,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】BST 约束是全局的：左子树中所有节点必须严格小于根，右子树中所有节点必须严格大于根（而不仅仅是直接孩子）。",
-  "【关键边界坑】反例 [10, 5, 15, None, None, 6, 20] 中 6 < 15 看似局部合法，却小于祖父 10，违反全局 BST 不变量。",
+  "【关键边界条件】反例 [10, 5, 15, None, None, 6, 20] 中 6 < 15 看似局部合法，却小于祖父 10，违反全局 BST 不变量。",
   "【核心步骤】递归辅助函数 helper(node, low, high)：校验 (low is None or node.val > low) and (high is None or node.val < high)，向左传 (low, node.val)，向右传 (node.val, high)。",
 ]
 
@@ -735,13 +735,13 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】利用中序有序性与值域剪枝，在 O(h + k) 时间内升序收集所有满足 low <= v <= high 的键。",
-  "【关键边界坑】每个节点只读取一次 node.val（存入局部变量 v）；若 v <= low 无需进入左子树，若 v >= high 无需进入右子树，否则会退化为全树扫描。",
+  "【关键边界条件】每个节点只读取一次 node.val（存入局部变量 v）；若 v <= low 无需进入左子树，若 v >= high 无需进入右子树，否则会退化为全树扫描。",
   "【核心步骤】if v > low: dfs(node.left)；if low <= v <= high: out.append(v)；if v < high: dfs(node.right)。",
 ]
 
 [[exercises]]
 id = "l08_06_bst_delete_two_children"
-title = "修复 BST 双子节点删除漏删后继节点 Bug"
+title = "修复 BST 双子节点删除漏删后继节点缺陷"
 module = "C"
 lecture = "L08"
 slide_slug = "l08-tree-traversals-and-bst"
@@ -755,7 +755,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】BST 删除分三类：0 子节点直接返回 None；1 子节点直接返回非空子树；2 子节点用右子树最小节点（中序后继）替换值后再从右子树删除该后继。",
-  "【关键边界坑】只复制 succ.val 而不递归删除右子树中的 succ，会导致树中出现重复键并破坏严格 BST 不变量。",
+  "【关键边界条件】只复制 succ.val 而不递归删除右子树中的 succ，会导致树中出现重复键并破坏严格 BST 不变量。",
   "【核心步骤】定位 succ = root.right 一路向左；令 root.val = succ.val；并更新 root.right = bst_delete(root.right, succ.val)。",
 ]
 
@@ -775,7 +775,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】课程统一口径：空树高度 -1，叶节点高度 0，平衡因子 BF(v) = height(v.left) - height(v.right)。",
-  "【关键边界坑】旋转后原根 z 降为新根 y 的子节点；若先更新 y.height，会读到 z 尚未更新的旧高度，导致整棵子树高度缓存错乱。",
+  "【关键边界条件】旋转后原根 z 降为新根 y 的子节点；若先更新 y.height，会读到 z 尚未更新的旧高度，导致整棵子树高度缓存错乱。",
   "【核心步骤】修正 balance_factor 为 node_height(node.left) - node_height(node.right)；rotate_right / rotate_left 内先 update_height(z)，再 update_height(y)。",
 ]
 
@@ -795,7 +795,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】设 bf = balance_factor(node) = h(L) - h(R)。仅当 |bf| == 2 时失衡，通过较高一侧子节点的 BF 符号判断单旋或双旋。",
-  "【关键边界坑】LL（bf > 1 且左子 bf >= 0）单右旋；LR（bf > 1 且左子 bf < 0）先左旋左子再右旋根；RR 与 RL 完全对称。",
+  "【关键边界条件】LL（bf > 1 且左子 bf >= 0）单右旋；LR（bf > 1 且左子 bf < 0）先左旋左子再右旋根；RR 与 RL 完全对称。",
   "【核心步骤】在进入旋转判断之前先 update_height(node)；最后返回旋转后的新子树根。",
 ]
 
@@ -815,7 +815,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】按 BST 规则递归插入叶端，在回溯路径上逐节点更新高度并调用 rebalance(node) 恢复 BF ∈ {-1, 0, +1}。",
-  "【关键边界坑】插入已存在的重复键时保持集合语义（不新增节点，直接返回原 node）；别忘了将 self.root 赋值为 _insert(self.root, key) 的返回值。",
+  "【关键边界条件】插入已存在的重复键时保持集合语义（不新增节点，直接返回原 node）；别忘了将 self.root 赋值为 _insert(self.root, key) 的返回值。",
   "【核心步骤】连续有序插入 1..1000 后，平衡树树高必满足 height <= floor(1.44 * log2(n + 2))（远小于退化链表的 999）。",
 ]
 
@@ -835,7 +835,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】组合 AVL 插入自平衡与 BST 剪枝区间查询：即使价格按递增顺序批量写入，树高仍严格保持 O(log n)。",
-  "【关键边界坑】query_range 中每个节点只读一次 node.val 并存入局部变量 v，避免重复计入访问次数；按 v > low 剪枝左子树、v < high 剪枝右子树。",
+  "【关键边界条件】query_range 中每个节点只读一次 node.val 并存入局部变量 v，避免重复计入访问次数；按 v > low 剪枝左子树、v < high 剪枝右子树。",
   "【核心步骤】add_price 忽略重复价格并在回溯时更新 height 与 LL/LR/RR/RL 旋转；query_range 返回升序区间列表。",
 ]
 
@@ -859,13 +859,13 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】Horner 法则将多项式求和改写为递推 h = (h * base + ord(ch)) % mod，在 O(L) 内完成计算且每步取模防大整数膨胀。",
-  "【关键边界坑】滑动窗口右移一位时，必须先减去旧最高位字符 ord(text[i - window]) * pow(base, window - 1, mod)，再乘 base 加新字符并对 mod 取正余数。",
+  "【关键边界条件】滑动窗口右移一位时，必须先减去旧最高位字符 ord(text[i - window]) * pow(base, window - 1, mod)，再乘 base 加新字符并对 mod 取正余数。",
   "【核心步骤】Python 中负数取模自动得到非负余数，因此 h = ((h - ord(old) * high_pow) * base + ord(new)) % mod 直接正确；注意 window <= 0 或 > len(text) 返回 []。",
 ]
 
 [[exercises]]
 id = "l10_02_chaining_rehash_bug"
-title = "修复拉链法扩容只加空桶未重哈希 Bug"
+title = "修复拉链法扩容只加空桶未重哈希缺陷"
 module = "D"
 lecture = "L10"
 slide_slug = "l10-hash-tables-and-python-dict"
@@ -879,7 +879,7 @@ timeout_sec = 2.0
 forbidden_calls = ["dict"]
 hints = [
   "【思路与不变量】桶下标由 hash(key) % capacity 决定；一旦 capacity 改变，几乎所有旧键的目标桶都会变化。",
-  "【关键边界坑】仅仅把空桶列表 extend 到 _buckets 末尾会导致已有键滞留在旧下标桶里，随后 get/delete 全部失效。",
+  "【关键边界条件】仅仅把空桶列表 extend 到 _buckets 末尾会导致已有键滞留在旧下标桶里，随后 get/delete 全部失效。",
   "【核心步骤】_rehash 时保存 old_buckets = self._buckets，重建 self._buckets = [[] for _ in range(new_cap)]，再遍历旧桶中全部 (k, v) 按新容量重新插入。",
 ]
 
@@ -899,7 +899,7 @@ timeout_sec = 2.0
 forbidden_calls = ["dict"]
 hints = [
   "【思路与不变量】线性探测的查找以遇到真正的空槽 None 作为“键不存在”的终止信号；删除必须用独立墓碑哨兵 _TOMBSTONE 占位。",
-  "【关键边界坑】put 遇到首个墓碑时先记录 first_tombstone 但不可立即插入，必须继续探测直到 None 或找到已有同键，防止链后已存在键被重复插入！",
+  "【关键边界条件】put 遇到首个墓碑时先记录 first_tombstone 但不可立即插入，必须继续探测直到 None 或找到已有同键，防止链后已存在键被重复插入。",
   "【核心步骤】get 遇到 _TOMBSTONE 继续探测；delete 将槽位置为 _TOMBSTONE 并 decrement _size；_rehash 重插时跳过 None 和 _TOMBSTONE。",
 ]
 
@@ -918,14 +918,14 @@ check = "checks/10_hashing/04_hashable_contract_bug.py"
 timeout_sec = 2.0
 forbidden_calls = []
 hints = [
-  "【思路与不变量】Python 哈希契约有两条铁律：1) a == b 必有 hash(a) == hash(b)；2) 作为字典/集合键的对象在其生命周期内哈希值不可变。",
-  "【关键边界坑】OrderKey 的 __eq__ 忽略了大小写，但 __hash__ 直接哈希了原始字符串；且对象字段允许原地修改，会产生字典“幽灵键”。",
+  "【思路与不变量】Python 哈希契约有两条基本约束：1) a == b 必有 hash(a) == hash(b)；2) 作为字典/集合键的对象在其生命周期内哈希值不可变。",
+  "【关键边界条件】OrderKey 的 __eq__ 忽略了大小写，但 __hash__ 直接哈希了原始字符串；且对象字段允许原地修改，会导致字典键定位失效。",
   "【核心步骤】构造时统一归一化 symbol/side 为大写，使对象不可变（如 @dataclass(frozen=True) 或禁止 __setattr__），并基于归一化元组计算 __hash__ 与 __eq__。",
 ]
 
 [[exercises]]
 id = "l11_01_max_heap_sift_down_bug"
-title = "修复最大堆下沉仅比左孩子忽视右孩子 Bug"
+title = "修复最大堆下沉仅比左孩子忽视右孩子缺陷"
 module = "D"
 lecture = "L11"
 slide_slug = "l11-priority-queues-and-heaps"
@@ -939,7 +939,7 @@ timeout_sec = 2.0
 forbidden_calls = ["heapq"]
 hints = [
   "【思路与不变量】课程统一口径：自定义二叉堆默认指最大堆（父 >= 子），0-based 下标 left = 2*i+1, right = 2*i+2。",
-  "【关键边界坑】若只与左孩子比较交换，当右孩子严格大于左孩子时，换上来的左孩子会小于新兄弟右孩子，直接破坏最大堆堆序。",
+  "【关键边界条件】若只与左孩子比较交换，当右孩子严格大于左孩子时，换上来的左孩子会小于新兄弟右孩子，直接破坏最大堆堆序。",
   "【核心步骤】先假设 largest = i；若 left < n 且 a[left] > a[largest] 更新 largest = left；若 right < n 且 a[right] > a[largest] 更新 largest = right；若 largest != i 则交换并继续下沉。",
 ]
 
@@ -959,13 +959,13 @@ timeout_sec = 2.0
 forbidden_calls = ["heapq", "sorted", "list.sort"]
 hints = [
   "【思路与不变量】叶节点天然满足堆序；从最后一个非叶节点 n // 2 - 1 倒序向根执行下沉（Sift-Down），总比较次数严格 <= 2n。",
-  "【关键边界坑】逐个上浮建堆（Sift-Up）在升序输入上需要 Theta(n log n) 次比较，会被校验器的 <= 2n 预算直接拦截。",
+  "【关键边界条件】逐个上浮建堆（Sift-Up）在升序输入上需要 Theta(n log n) 次比较，会被校验器的 <= 2n 预算直接拦截。",
   "【核心步骤】for i in range(n // 2 - 1, -1, -1): _sift_down(arr, i, n)。",
 ]
 
 [[exercises]]
 id = "l11_03_heapq_tiebreaker_bug"
-title = "修复 heapq 最大堆模拟与同优先级崩溃 Bug"
+title = "修复 heapq 最大堆模拟与同优先级异常"
 module = "D"
 lecture = "L11"
 slide_slug = "l11-priority-queues-and-heaps"
@@ -979,7 +979,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】Python 标准库 heapq 只提供最小堆；模拟最大堆需对数值优先级取负（-priority）。",
-  "【关键边界坑】直接压入 (priority, payload) 时，一旦两个任务优先级相等，heapq 会继续比较 dict 类型的 payload 并抛出 TypeError。",
+  "【关键边界条件】直接压入 (priority, payload) 时，一旦两个任务优先级相等，heapq 会继续比较 dict 类型的 payload 并抛出 TypeError。",
   "【核心步骤】维护严格递增序号 self._seq += 1，压入 (-priority, self._seq, payload)；同优先级天然按先入先出（FIFO）弹出。",
 ]
 
@@ -998,8 +998,8 @@ check = "checks/11_heaps/04_topk_min_heap.py"
 timeout_sec = 2.0
 forbidden_calls = ["sorted", "list.sort"]
 hints = [
-  "【思路与不变量】找最大的 k 个元素，应维护容量为 k 的最小堆：堆顶是当前前 k 大中的“守门员”（最小值）。",
-  "【关键边界坑】不可一次性 list(stream) 后全排序（违背流式 O(k) 空间）；k <= 0 返回 []；输出前可用不断 heappop 后反转得到降序列表。",
+  "【思路与不变量】找最大的 k 个元素，应维护容量为 k 的最小堆：堆顶是当前前 k 大元素集合的下界阈值（最小值）。",
+  "【关键边界条件】不可一次性 list(stream) 后全排序（违背流式 O(k) 空间）；k <= 0 返回 []；输出前可用不断 heappop 后反转得到降序列表。",
   "【核心步骤】遍历 stream：若 len(heap) < k 则 heappush；否则若 x > heap[0] 则 heapreplace(heap, x)；最后持续 heappop 并逆序返回。",
 ]
 
@@ -1019,7 +1019,7 @@ timeout_sec = 2.0
 forbidden_calls = ["sorted", "list.sort"]
 hints = [
   "【思路与不变量】_low 存较小半区（用取负模拟最大堆），_high 存较大半区（最小堆），始终保持 len(_low) == len(_high) 或 len(_low) == len(_high) + 1。",
-  "【关键边界坑】新元素不可直接随意入堆，否则可能破坏 -_low[0] <= _high[0] 的有序边界！最稳写法是“先入 _low -> 弹 _low 顶入 _high -> 若 _high 更长再弹回 _low”。",
+  "【关键边界条件】新元素不可直接随意入堆，否则可能破坏 -_low[0] <= _high[0] 的有序边界。最稳写法是“先入 _low -> 弹 _low 顶入 _high -> 若 _high 更长再弹回 _low”。",
   "【核心步骤】find_median：空时抛 ValueError；若 len(_low) > len(_high) 返回 float(-_low[0])，否则返回 (-_low[0] + _high[0]) / 2.0。",
 ]
 
@@ -1039,7 +1039,7 @@ timeout_sec = 2.0
 forbidden_calls = ["sorted", "list.sort"]
 hints = [
   "【思路与不变量】组合哈希表与堆：用 dict 记录每个活跃 alert_id 当前的权威 severity；堆中压入 (-severity, alert_id) 支持同分按字典序弹出。",
-  "【关键边界坑】更新或删除时采用惰性删除（只更新或移除 dict），pop_most_severe 时丢弃已不在 dict 或 severity 与当前权威值不符的过期堆项。",
+  "【关键边界条件】更新或删除时采用惰性删除（只更新或移除 dict），pop_most_severe 时丢弃已不在 dict 或 severity 与当前权威值不符的过期堆项。",
   "【核心步骤】while self._heap: neg_sev, aid = heappop(self._heap); if aid in self._active and self._active[aid] == -neg_sev: del self._active[aid]; return (aid, -neg_sev)。",
 ]
 
@@ -1063,7 +1063,7 @@ timeout_sec = 2.0
 forbidden_calls = ["sorted", "list.sort"]
 hints = [
   "【思路与不变量】插入排序每次将当前元素向左越过一个严格大于它的元素，恰好消除 1 个逆序对，故总搬移次数严格等于原数组逆序对数 I。",
-  "【关键边界坑】为了保证稳定性，比较条件必须使用严格大于 arr[j] > key（相等时立刻停止向左移动）。",
+  "【关键边界条件】为了保证稳定性，比较条件必须使用严格大于 arr[j] > key（相等时立刻停止向左移动）。",
   "【核心步骤】j = i - 1; while j >= 0 and arr[j] > key: arr[j + 1] = arr[j]; shifts += 1; j -= 1；最后 arr[j + 1] = key，返回 shifts。",
 ]
 
@@ -1083,7 +1083,7 @@ timeout_sec = 2.0
 forbidden_calls = ["sorted", "list.sort"]
 hints = [
   "【思路与不变量】归并排序在左右子数组合并时，当 left[i] 与 right[j] 键相等，原本位于左半边的 left[i] 必须优先出列。",
-  "【关键边界坑】如果写成 if left[i] < right[j]:，等值时会先取 right[j]，立刻翻转等值元素的相对顺序（破坏稳定性）。",
+  "【关键边界条件】如果写成 if left[i] < right[j]:，等值时会先取 right[j]，立刻翻转等值元素的相对顺序（破坏稳定性）。",
   "【核心步骤】将比较条件改为 if left[i] <= right[j]:，并保持时间复杂度 Theta(n log n)。",
 ]
 
@@ -1103,7 +1103,7 @@ timeout_sec = 2.0
 forbidden_calls = ["sorted", "list.sort"]
 hints = [
   "【思路与不变量】归并合并两段已升序子数组 left 与 right 时，若 right[j] 严格小于 left[i]，则 right[j] 与 left[i:] 中的每个元素都构成逆序对。",
-  "【关键边界坑】相等元素不构成逆序对（必须用 left[i] <= right[j] 让左半先出列不计数）；同时注意本题要求不修改传入的原列表 arr。",
+  "【关键边界条件】相等元素不构成逆序对（必须用 left[i] <= right[j] 让左半先出列不计数）；同时注意本题要求不修改传入的原列表 arr。",
   "【核心步骤】else 分支（right[j] < left[i]）执行 merged.append(right[j]); inv += len(left) - i; j += 1；总时间为 Theta(n log n)。",
 ]
 
@@ -1123,13 +1123,13 @@ timeout_sec = 2.0
 forbidden_calls = ["sorted", "list.sort"]
 hints = [
   "【思路与不变量】三指针维护四段区间：[lo..lt-1] < pivot，[lt..i-1] == pivot，[i..gt] 未处理，[gt+1..hi] > pivot。",
-  "【关键边界坑】当 arr[i] > pivot 并与 arr[gt] 交换后，换回来的新 arr[i] 尚未检查，因此不可自增 i！另外选取中点 pivot 可避免有序输入退化。",
+  "【关键边界条件】当 arr[i] > pivot 并与 arr[gt] 交换后，换回来的新 arr[i] 尚未检查，因此不可自增 i。另外选取中点 pivot 可避免有序输入退化。",
   "【核心步骤】若 arr[i] < pivot 则 swap(i, lt), i+=1, lt+=1；若 arr[i] > pivot 则 swap(i, gt), gt-=1；否则 i+=1；随后只递归 [lo, lt-1] 与 [gt+1, hi]。",
 ]
 
 [[exercises]]
 id = "l12_05_heapsort_inplace"
-title = "修复原地堆排序换尾缩容下标越界 Bug"
+title = "修复原地堆排序换尾缩容下标越界缺陷"
 module = "E"
 lecture = "L12"
 slide_slug = "l12-comparison-sorting-and-lower-bounds"
@@ -1143,7 +1143,7 @@ timeout_sec = 2.0
 forbidden_calls = ["heapq", "sorted", "list.sort"]
 hints = [
   "【思路与不变量】堆排序两阶段：先用 Floyd 建最大堆；再从 end = n - 1 倒序到 1，反复交换 arr[0] 与 arr[end]，并在半开区间 [0, end) 内下沉修复堆。",
-  "【关键边界坑】交换 arr[0] 和 arr[end] 后，最大值已就位在下标 end；若下沉时仍传 heap_size = end + 1，会把刚刚归位的最大值再次拽回堆顶。",
+  "【关键边界条件】交换 arr[0] 和 arr[end] 后，最大值已就位在下标 end；若下沉时仍传 heap_size = end + 1，会把刚刚归位的最大值重新纳入堆顶。",
   "【核心步骤】把 _sift_down(arr, 0, end + 1) 修正为 _sift_down(arr, 0, end)。",
 ]
 
@@ -1163,7 +1163,7 @@ timeout_sec = 2.0
 forbidden_calls = ["sorted", "list.sort"]
 hints = [
   "【思路与不变量】前缀和 count[k] 记录的是键值 <= k 的元素总数，即键为 k 的最后一个元素在输出数组中的 1-based 终点位置。",
-  "【关键边界坑】由于每次写回都会先对 count[k] 减 1（从右向左填槽），若正序遍历原数组，最先出现的等值元素反而会被填到最右侧，导致稳定性彻底翻转！",
+  "【关键边界条件】由于每次写回都会先对 count[k] 减 1（从右向左填槽），若正序遍历原数组，最先出现的等值元素反而会被填到最右侧，导致稳定性彻底翻转。",
   "【核心步骤】把写回循环改为 for rec in reversed(records):，保证原数组中靠后的等值记录先占用靠右槽位。",
 ]
 
@@ -1183,7 +1183,7 @@ timeout_sec = 2.0
 forbidden_calls = ["sorted", "list.sort"]
 hints = [
   "【思路与不变量】循环不变式：处理完第 d 位（exp = 10^d）后，数组按最低 d+1 位数值非降序排列；这强依赖每一轮的桶/计数排序必须稳定。",
-  "【关键边界坑】空数组直接返回 []；含负数时抛 ValueError；不要修改传入的原列表 nums。",
+  "【关键边界条件】空数组直接返回 []；含负数时抛 ValueError；不要修改传入的原列表 nums。",
   "【核心步骤】exp = 1；while max_val // exp > 0: 调用按 (x // exp) % 10 键的稳定计数排序更新 out；exp *= 10。",
 ]
 
@@ -1203,7 +1203,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】数值键降序可用元组取负 (-revenue)，但字符串等非数值键不能取负；通用做法是依赖 Timsort 稳定性，按“最次要键 → 最主要键”逐趟调用 sort(key=..., reverse=...)。",
-  "【关键边界坑】必须先拷贝副本 result = list(rows)，避免原地修改调用者传入的原始列表；sort_by_specs 应逆序遍历 specs。",
+  "【关键边界条件】必须先拷贝副本 result = list(rows)，避免原地修改调用者传入的原始列表；sort_by_specs 应逆序遍历 specs。",
   "【核心步骤】for field, descending in reversed(specs): result.sort(key=lambda r: r[field], reverse=descending)；返回 result。",
 ]
 
@@ -1223,7 +1223,7 @@ timeout_sec = 2.0
 forbidden_calls = ["sorted", "list.sort"]
 hints = [
   "【思路与不变量】stable_sort_trades 与 count_out_of_order_pairs 都可以基于稳定归并排序的单一核心递归在 Theta(n log n) 内完成。",
-  "【关键边界坑】合并比较必须用 <= 保证稳定性且不误计相等键；不要修改传入的原列表，校验器会审计比较次数预算与 TrackedRecord 稳定性。",
+  "【关键边界条件】合并比较必须用 <= 保证稳定性且不误计相等键；不要修改传入的原列表，校验器会审计比较次数预算与 TrackedRecord 稳定性。",
   "【核心步骤】_merge_sort_count(seq) 返回 (sorted_seq, inv_count)：右半严格小于左半时累加 inv += len(left) - i。",
 ]
 
@@ -1247,7 +1247,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】BFS 队列中的每个可达顶点应当最多入队一次，这样才能保证严格 O(|V| + |E|) 时间与空间。",
-  "【关键边界坑】如果等到出队（popleft）时才把节点加入 visited，稠密图中的公共邻居会被多个前驱重复塞进队列。",
+  "【关键边界条件】如果等到出队（popleft）时才把节点加入 visited，稠密图中的公共邻居会被多个前驱重复入队。",
   "【核心步骤】在把 start 入队时立刻 visited = {start}；拓展邻居时若 nxt not in visited，立刻执行 visited.add(nxt)、q.append(nxt)、enqueue_count += 1。",
 ]
 
@@ -1267,7 +1267,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】BFS 按距离层层推进，因此某个节点首次被发现时，对应的入队来源 parent[nxt] = u 必在某条无权最短路径上。",
-  "【关键边界坑】注意处理 start == goal（直接返回 [start]）、图中含环（用 parent 字典兼做 visited 去重）以及不可达情形（返回 None）。",
+  "【关键边界条件】注意处理 start == goal（直接返回 [start]）、图中含环（用 parent 字典兼做 visited 去重）以及不可达情形（返回 None）。",
   "【核心步骤】找到 goal 后沿 cur = goal 不断读取 cur = parent[cur] 直到 None，最后反转 path 列表返回。",
 ]
 
@@ -1287,7 +1287,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】有向图存在环路 <=> DFS 过程中存在指向“当前仍在递归栈上（灰色）”节点的后向边。",
-  "【关键边界坑】二色法把“正在递归中”与“已完成搜索”混为一谈，遇到菱形 DAG（0->1, 0->2, 1->3, 2->3）时把横跨边误判成环路！",
+  "【关键边界条件】二色法把“正在递归中”与“已完成搜索”混为一谈，遇到菱形 DAG（0->1, 0->2, 1->3, 2->3）时把横跨边误判成环路。",
   "【核心步骤】维护 state 数组：0=白（未访问）、1=灰（递归栈中）、2=黑（已完成）。遇邻居 state[v] == 1 返回 True；state[v] == 0 继续递归；回溯结束置 state[u] = 2。",
 ]
 
@@ -1307,7 +1307,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】无向图是二分图 <=> 可用 0/1 两种颜色对全部顶点染色且任意边两端异色（等价于无奇环）。",
-  "【关键边界坑】图可能不连通！只从 0 号顶点出发会漏掉其他连通分量里的奇环；自环 (u, u) 必然不是二分图。",
+  "【关键边界条件】图可能不连通。只从 0 号顶点出发会漏掉其他连通分量里的奇环；自环 (u, u) 必然不是二分图。",
   "【核心步骤】外层循环 for start in range(n): 若 color[start] == -1 则赋 0 并 BFS 拓展邻居：未染色则染 1 - color[u] 并入队；已染色且等于 color[u] 则返回 False。",
 ]
 
@@ -1327,7 +1327,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】Python heapq 不支持 O(log n) 减键，工程惯用“重复压入更优 (dist, u)”策略；当旧记录出堆时必须立刻跳过。",
-  "【关键边界坑】漏写 if d > dist[u]: continue 会把同一个已定型顶点重复松弛很多次，使复杂度退化；同时要检验边权非负。",
+  "【关键边界条件】漏写 if d > dist[u]: continue 会把同一个已定型顶点重复松弛很多次，使复杂度退化；同时要检验边权非负。",
   "【核心步骤】在 heapq.heappop 后、expand_count += 1 之前加入：if d > dist[u]: continue。",
 ]
 
@@ -1347,13 +1347,13 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】对全部边松弛 |V| - 1 轮后，若第 |V| 轮仍存在可从 src 到达且可继续松弛的边，则必存在可达负权环。",
-  "【关键边界坑】不可达负权环不应导致返回 None（松弛前检查 dist[u] < math.inf）；外汇套利需检测任意币种环乘积 > 1，即 -ln(rate) 之和 < 0，且要使用超级源点与容差 1e-12 避开浮点误差。",
+  "【关键边界条件】不可达负权环不应导致返回 None（松弛前检查 dist[u] < math.inf）；外汇套利需检测任意币种环乘积 > 1，即 -ln(rate) 之和 < 0，且要使用超级源点与容差 1e-12 避开浮点误差。",
   "【核心步骤】has_fx_arbitrage：建图边权 w = -math.log(rate)，添加超级源点连向所有币种（权 0），调用 bellman_ford 检测是否返回 None。",
 ]
 
 [[exercises]]
 id = "l15_03_floyd_k_loop_bug"
-title = "修复 Floyd-Warshall 中转点 k 放内层 Bug"
+title = "修复 Floyd-Warshall 中转点 k 放内层缺陷"
 module = "F"
 lecture = "L15"
 slide_slug = "l15-shortest-paths-algorithms"
@@ -1367,7 +1367,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】Floyd-Warshall 是阶段动态规划：第 k 阶段允许使用 {0..k} 作为中间中转顶点更新全部点对 (i, j)。",
-  "【关键边界坑】把 k 放在最内层只会用单个中转点做局部松弛，无法串联多跳路径（如 0 -> 2 -> 1 -> 3）。",
+  "【关键边界条件】把 k 放在最内层只会用单个中转点做局部松弛，无法串联多跳路径（如 0 -> 2 -> 1 -> 3）。",
   "【核心步骤】三重循环顺序必须为 for k in range(n): for i in range(n): for j in range(n):；全部完成后检查对角线若存在 dist[i][i] < 0 返回 None。",
 ]
 
@@ -1387,7 +1387,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】DAG 不存在有向环，按拓扑序单趟松弛即可在 Theta(|V| + |E|) 内精确求解含负权边的单源最长/最短路径（项目关键路径 CPM 基础）。",
-  "【关键边界坑】若图存在环（拓扑排序输出不足 n 个顶点）必须抛出 ValueError；不可达节点保持 -math.inf，且松弛时跳过 dist[u] == -math.inf。",
+  "【关键边界条件】若图存在环（拓扑排序输出不足 n 个顶点）必须抛出 ValueError；不可达节点保持 -math.inf，且松弛时跳过 dist[u] == -math.inf。",
   "【核心步骤】dist = [-math.inf] * n; dist[src] = 0.0；按拓扑序 u 枚举出边 (v, w)：若 dist[u] != -math.inf 且 dist[u] + w > dist[v] 则更新 dist[v]。",
 ]
 
@@ -1407,13 +1407,13 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】路径压缩把查找路径上所有节点的父指针直接改指根节点；按秩合并把低秩树挂到高秩树下，二者结合得摊还 O(alpha(n))。",
-  "【关键边界坑】只有当两棵树根不相同（rx != ry）时才合并并减 1 连通分量数 components；仅当两树秩相等时合并后的根秩才 +1。",
+  "【关键边界条件】只有当两棵树根不相同（rx != ry）时才合并并减 1 连通分量数 components；仅当两树秩相等时合并后的根秩才 +1。",
   "【核心步骤】find 可用迭代两趟（先找 root，再把沿途节点 _parent[cur] 全部直指 root）避免深链递归栈开销。",
 ]
 
 [[exercises]]
 id = "l16_02_kruskal_mst_bug"
-title = "修复 Kruskal 未判同连通分量导致成环 Bug"
+title = "修复 Kruskal 未判同连通分量导致成环缺陷"
 module = "F"
 lecture = "L16"
 slide_slug = "l16-mst-toposort-and-connectivity"
@@ -1427,7 +1427,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】Kruskal 贪心按边权升序扫描，仅纳入连接两个不同连通分量的安全边，直至选满 n - 1 条边。",
-  "【关键边界坑】若直接取排序后的前 n - 1 条边而不使用并查集判环，会在局部三角形里选入冗余环边导致图不连通。",
+  "【关键边界条件】若直接取排序后的前 n - 1 条边而不使用并查集判环，会在局部三角形里选入冗余环边导致图不连通。",
   "【核心步骤】for u, v, w in sorted_edges: if dsu.union(u, v): chosen.append((u, v, w)); total += w；结束后若 len(chosen) != n - 1（非连通图，n > 0）返回 None。",
 ]
 
@@ -1447,7 +1447,7 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】Kahn 算法持续从队列弹出当前入度为 0 的就绪顶点，并逻辑移除其全部出边（邻接顶点入度减 1）。",
-  "【关键边界坑】存在重边时必须逐条统计入度与逐条减 1（不要用 set 去重边后再减一次）；若最终输出顶点数 < n，说明存在有向环死锁，返回 None。",
+  "【关键边界条件】存在重边时必须逐条统计入度与逐条减 1（不要用 set 去重边后再减一次）；若最终输出顶点数 < n，说明存在有向环死锁，返回 None。",
   "【核心步骤】q = deque(i for i in range(n) if indeg[i] == 0)；循环弹出 u 加入 order，枚举邻接 v 减入度至 0 即入队；返回 order if len(order) == n else None。",
 ]
 
@@ -1467,6 +1467,6 @@ timeout_sec = 2.0
 forbidden_calls = []
 hints = [
   "【思路与不变量】min_backbone_cost 直接对应 Kruskal + DSU 最小生成树总权；schedule_etl_pipeline 对应带最小堆字典序消歧的 Kahn 拓扑排序。",
-  "【关键边界坑】图不连通时 min_backbone_cost 返回 None（n <= 1 返回 0）；存在循环依赖时 schedule_etl_pipeline 返回 None。",
+  "【关键边界条件】图不连通时 min_backbone_cost 返回 None（n <= 1 返回 0）；存在循环依赖时 schedule_etl_pipeline 返回 None。",
   "【核心步骤】ETL 调度中把普通 FIFO 队列换成 heapq 最小堆，始终弹出字典序最小且入度为 0 的任务名。",
 ]

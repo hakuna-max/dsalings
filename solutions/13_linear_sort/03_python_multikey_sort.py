@@ -30,4 +30,4 @@ if __name__ == "__main__":
     assert [r["sku"] for r in out] == ["Z", "C", "A", "B"]
     out2 = sort_by_specs(data, [("region", True), ("sku", False)])
     assert [r["sku"] for r in out2] == ["A", "B", "C", "Z"]
-    print("示例断言通过！")
+    print("示例断言通过。")

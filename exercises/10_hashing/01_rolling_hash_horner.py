@@ -33,4 +33,4 @@ if __name__ == "__main__":
     hs = rolling_hashes("ababa", 3)
     assert hs == [polynomial_hash("aba"), polynomial_hash("bab"), polynomial_hash("aba")]
     assert hs[0] == hs[2]
-    print("示例断言通过！")
+    print("示例断言通过。")

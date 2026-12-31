@@ -15,7 +15,7 @@ from __future__ import annotations
 
 class OrderKey:
     def __init__(self, symbol: str, price_cents: int, side: str) -> None:
-        # TODO: 1) 未归一化大小写且允许原地修改属性；2) __eq__ 与 __hash__ 不一致！
+        # TODO: 1) 未归一化大小写且允许原地修改属性；2) __eq__ 与 __hash__ 不一致。
         self.symbol = symbol
         self.price_cents = price_cents
         self.side = side
@@ -40,4 +40,4 @@ if __name__ == "__main__":
     assert hash(k1) == hash(k2)
     book = {k1: 100}
     assert book[k2] == 100
-    print("示例断言通过！")
+    print("示例断言通过。")

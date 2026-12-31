@@ -30,7 +30,7 @@ def dijkstra(
     expand_count = 0
     while heap:
         d, u = heapq.heappop(heap)
-        # TODO: 漏写过期堆项惰性跳过判断（if d > dist[u]: continue）！
+        # TODO: 漏写过期堆项惰性跳过判断（if d > dist[u]: continue）。
         expand_count += 1
         for v, w in adj[u]:
             nd = d + w
@@ -50,5 +50,5 @@ if __name__ == "__main__":
     ]
     dist, expands = dijkstra(4, g, 0)
     assert dist == [0.0, 1.0, 4.0, 3.0]
-    assert expands == 4, f"实际展开 {expands} 次，应为 4 次（跳过过期堆项）！"
-    print("示例断言通过！")
+    assert expands == 4, f"实际展开 {expands} 次，应为 4 次（跳过过期堆项）。"
+    print("示例断言通过。")

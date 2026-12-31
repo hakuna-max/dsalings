@@ -37,4 +37,4 @@ def schedule_etl_pipeline(
 if __name__ == "__main__":
     assert min_backbone_cost(4, [(0, 1, 1), (0, 2, 4), (1, 2, 2), (2, 3, 3)]) == 6
     assert schedule_etl_pipeline(["C", "A", "B"], [("C", "B")]) == ["A", "C", "B"]
-    print("示例断言通过！")
+    print("示例断言通过。")

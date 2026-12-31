@@ -32,7 +32,7 @@ def verify(mod, _target_path) -> None:
             if got != exp:
                 raise CheckFailure(
                     f"第 {i} 轮出队返回 {got}，期望 {exp}",
-                    "仅当 _out_stack 为空时才可将 _in_stack 全部倾倒进去。",
+                    "仅当 _out_stack 为空时才可将 _in_stack 全部转移至 _out_stack。",
                 )
         if len(q) != len(ref):
             raise CheckFailure("len(q) 不一致")

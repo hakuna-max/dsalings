@@ -1,6 +1,6 @@
 """参考解：L06 · 双栈实现 FIFO 队列
 
-势能法 Phi = 2 * |S_in|：仅当 _out_stack 为空时一次性倾倒 _in_stack。
+势能法 Phi = 2 * |S_in|：仅当 _out_stack 为空时一次性转移 _in_stack。
 每个元素最多进/出各栈一次，故 enqueue / dequeue / peek 摊还复杂度均为 O(1)。
 """
 
@@ -42,4 +42,4 @@ if __name__ == "__main__":
     q.enqueue(3)
     assert q.dequeue() == 2
     assert q.dequeue() == 3
-    print("示例断言通过！")
+    print("示例断言通过。")

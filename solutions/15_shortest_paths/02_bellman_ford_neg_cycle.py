@@ -50,4 +50,4 @@ if __name__ == "__main__":
     assert bellman_ford(3, [(0, 1, 4), (1, 2, -2), (0, 2, 5)], 0) == [0.0, 4.0, 2.0]
     assert bellman_ford(2, [(0, 1, -1), (1, 0, -1)], 0) is None
     assert has_fx_arbitrage(["USD", "EUR", "GBP"], [("USD", "EUR", 0.9), ("EUR", "GBP", 0.9), ("GBP", "USD", 1.3)]) is True
-    print("示例断言通过！")
+    print("示例断言通过。")

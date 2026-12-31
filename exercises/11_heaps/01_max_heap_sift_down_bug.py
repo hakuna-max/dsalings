@@ -1,4 +1,4 @@
-"""[改错] L11 · 修复最大堆下沉仅比左孩子忽视右孩子 Bug
+"""[改错] L11 · 修复最大堆下沉仅比左孩子忽视右孩子缺陷
 
 讲次：L11 · 教材：7.3.1–7.3.2
 讲义：https://learn.hakuna.work/courses/dsa/nodes/d13-heap-push-sift-up-and-pop-sift-down
@@ -50,7 +50,7 @@ class MaxHeap:
         n = len(self._data)
         while True:
             left = 2 * i + 1
-            # TODO: 此处仅检查了左孩子，当右孩子更大时会破坏最大堆堆序！
+            # TODO: 此处仅检查了左孩子，当右孩子更大时会破坏最大堆堆序。
             if left < n and self._data[left] > self._data[i]:
                 self._data[i], self._data[left] = self._data[left], self._data[i]
                 i = left
@@ -63,4 +63,4 @@ if __name__ == "__main__":
     for v in (10, 4, 8, 1, 2, 7, 9):
         h.push(v)
     assert [h.pop() for _ in range(len(h))] == [10, 9, 8, 7, 4, 2, 1]
-    print("示例断言通过！")
+    print("示例断言通过。")

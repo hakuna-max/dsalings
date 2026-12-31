@@ -43,4 +43,4 @@ def count_out_of_order_pairs(timestamps: list) -> int:
 if __name__ == "__main__":
     assert stable_sort_trades([3, 1, 2, 1]) == [1, 1, 2, 3]
     assert count_out_of_order_pairs([5, 2, 6, 1]) == 4
-    print("示例断言通过！")
+    print("示例断言通过。")

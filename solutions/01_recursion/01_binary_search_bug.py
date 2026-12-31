@@ -26,4 +26,4 @@ if __name__ == "__main__":
     assert binary_search([1, 3, 5, 7, 9], 1) == 0
     assert binary_search([1, 3, 5, 7, 9], 9) == 4
     assert binary_search([1, 3, 5, 7, 9], 4) == -1
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -16,7 +16,7 @@ def eval_rpn(tokens: list[str]) -> int:
     stack: list[int] = []
     for tok in tokens:
         if tok in {"+", "-", "*", "/"}:
-            # TODO: 下面先弹出的其实是右操作数，减法与除法顺序颠倒，且 // 会向下取整！
+            # TODO: 下面先弹出的其实是右操作数，减法与除法顺序颠倒，且 // 会向下取整。
             lhs = stack.pop()
             rhs = stack.pop()
             if tok == "+":
@@ -39,4 +39,4 @@ if __name__ == "__main__":
     assert eval_rpn(["10", "3", "-"]) == 7
     assert eval_rpn(["13", "5", "/"]) == 2
     assert eval_rpn(["-7", "2", "/"]) == -3
-    print("示例断言通过！")
+    print("示例断言通过。")

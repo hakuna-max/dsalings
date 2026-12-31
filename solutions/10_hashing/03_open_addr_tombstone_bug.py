@@ -95,4 +95,4 @@ if __name__ == "__main__":
     t.put(17, "c")
     assert t.delete(9) is True
     assert t.get(17) == "c"
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -14,7 +14,7 @@ def _merge(left: list, right: list) -> list:
     i = 0
     j = 0
     while i < len(left) and j < len(right):
-        # TODO: 此处使用 < 会让右半等值元素先出列，破坏稳定性！
+        # TODO: 此处使用 < 会让右半等值元素先出列，破坏稳定性。
         if left[i] < right[j]:
             out.append(left[i])
             i += 1
@@ -48,4 +48,4 @@ if __name__ == "__main__":
     items = [Item(2, "a"), Item(1, "x"), Item(2, "b"), Item(2, "c")]
     res = merge_sort(items)
     assert [(x.key, x.tag) for x in res] == [(1, "x"), (2, "a"), (2, "b"), (2, "c")]
-    print("示例断言通过！")
+    print("示例断言通过。")

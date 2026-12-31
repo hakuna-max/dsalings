@@ -32,4 +32,4 @@ if __name__ == "__main__":
     assert is_valid_bst(bad) is False
     good = TreeNode(10, TreeNode(5), TreeNode(15, TreeNode(12), TreeNode(20)))
     assert is_valid_bst(good) is True
-    print("示例断言通过！")
+    print("示例断言通过。")

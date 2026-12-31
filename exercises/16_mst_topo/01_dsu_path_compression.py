@@ -39,4 +39,4 @@ if __name__ == "__main__":
     assert dsu.union(0, 2) is False
     assert dsu.connected(0, 2) is True
     assert dsu.components == 3
-    print("示例断言通过！")
+    print("示例断言通过。")

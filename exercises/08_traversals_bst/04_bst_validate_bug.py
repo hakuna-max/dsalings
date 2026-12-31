@@ -21,7 +21,7 @@ class TreeNode:
 def is_valid_bst(root: TreeNode | None) -> bool:
     if root is None:
         return True
-    # TODO: 仅比较直接父子会放过“右子树中出现 <= 祖父节点”的反例！
+    # TODO: 仅比较直接父子会放过“右子树中出现 <= 祖父节点”的反例。
     if root.left is not None and root.left.val >= root.val:
         return False
     if root.right is not None and root.right.val <= root.val:
@@ -34,4 +34,4 @@ if __name__ == "__main__":
     assert is_valid_bst(bad) is False
     good = TreeNode(10, TreeNode(5), TreeNode(15, TreeNode(12), TreeNode(20)))
     assert is_valid_bst(good) is True
-    print("示例断言通过！")
+    print("示例断言通过。")

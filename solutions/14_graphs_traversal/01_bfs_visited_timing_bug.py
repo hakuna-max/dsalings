@@ -29,4 +29,4 @@ if __name__ == "__main__":
     g = {0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}
     order, enq = bfs_traverse(g, 0)
     assert len(order) == 4 and enq == 4
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -27,4 +27,4 @@ if __name__ == "__main__":
     assert hash(k1) == hash(k2)
     book = {k1: 100}
     assert book[k2] == 100
-    print("示例断言通过！")
+    print("示例断言通过。")

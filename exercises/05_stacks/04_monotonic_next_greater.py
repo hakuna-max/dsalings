@@ -19,4 +19,4 @@ if __name__ == "__main__":
     assert next_greater_elements([2, 1, 2, 4, 3]) == [4, 2, 4, -1, -1]
     assert next_greater_elements([5, 4, 3]) == [-1, -1, -1]
     assert next_greater_elements([]) == []
-    print("示例断言通过！")
+    print("示例断言通过。")

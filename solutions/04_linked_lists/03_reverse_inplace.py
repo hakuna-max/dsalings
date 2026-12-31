@@ -27,8 +27,8 @@ def reverse_list(head: ListNode | None) -> ListNode | None:
 def _to_list(head: ListNode | None, limit: int = 32) -> list[int]:
     out, seen, curr = [], set(), head
     while curr is not None:
-        assert id(curr) not in seen, "检测到链表出现环路！"
-        assert len(out) < limit, "链表过长，疑似存在死循环！"
+        assert id(curr) not in seen, "检测到链表出现环路。"
+        assert len(out) < limit, "链表过长，疑似存在死循环。"
         seen.add(id(curr))
         out.append(curr.val)
         curr = curr.next
@@ -39,4 +39,4 @@ if __name__ == "__main__":
     head = ListNode(1, ListNode(2, ListNode(3, ListNode(4))))
     assert _to_list(reverse_list(head)) == [4, 3, 2, 1]
     assert reverse_list(None) is None
-    print("示例断言通过！")
+    print("示例断言通过。")

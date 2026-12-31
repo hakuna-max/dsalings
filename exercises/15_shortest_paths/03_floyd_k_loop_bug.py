@@ -1,4 +1,4 @@
-"""[改错] L15 · 修复 Floyd-Warshall 中转点 k 放内层 Bug
+"""[改错] L15 · 修复 Floyd-Warshall 中转点 k 放内层缺陷
 
 讲次：L15 · 教材：9.4.3
 讲义：https://learn.hakuna.work/courses/dsa/nodes/f15-floyd-warshall-all-pairs-dp
@@ -25,7 +25,7 @@ def floyd_warshall(
         if w < dist[u][v]:
             dist[u][v] = float(w)
 
-    # TODO: 中转顶点 k 必须作为最外层阶段循环，否则多跳路径无法完整松弛！
+    # TODO: 中转顶点 k 必须作为最外层阶段循环，否则多跳路径无法完整松弛。
     for i in range(n):
         for j in range(n):
             for k in range(n):
@@ -44,4 +44,4 @@ if __name__ == "__main__":
     edges = [(0, 3, 1), (3, 2, 1), (2, 1, 1), (0, 1, 100)]
     d = floyd_warshall(4, edges)
     assert d is not None and d[0][1] == 3.0
-    print("示例断言通过！")
+    print("示例断言通过。")

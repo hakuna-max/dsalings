@@ -47,4 +47,4 @@ if __name__ == "__main__":
     assert s.pop_most_severe() == ("cpu-high", 8)
     assert s.remove("db-down") is True
     assert len(s) == 0
-    print("示例断言通过！")
+    print("示例断言通过。")

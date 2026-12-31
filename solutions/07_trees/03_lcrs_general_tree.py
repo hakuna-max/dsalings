@@ -52,4 +52,4 @@ if __name__ == "__main__":
     assert lcrs_size(n1) == 5
     assert lcrs_height(n1) == 2
     assert lcrs_height(None) == -1
-    print("示例断言通过！")
+    print("示例断言通过。")

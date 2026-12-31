@@ -31,4 +31,4 @@ if __name__ == "__main__":
     assert stream_top_k(gen, 3) == [9, 8, 7]
     assert stream_top_k([1, 2], 5) == [2, 1]
     assert stream_top_k([1, 2, 3], 0) == []
-    print("示例断言通过！")
+    print("示例断言通过。")

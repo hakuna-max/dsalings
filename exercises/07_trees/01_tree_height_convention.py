@@ -19,14 +19,14 @@ class TreeNode:
 
 
 def tree_height(root: TreeNode | None) -> int:
-    # TODO: 空树高度应为 -1（而非 0），否则叶节点高度会错算成 1！
+    # TODO: 空树高度应为 -1（而非 0），否则叶节点高度会错算成 1。
     if root is None:
         return 0
     return 1 + max(tree_height(root.left), tree_height(root.right))
 
 
 def node_depth(root: TreeNode | None, target: int, _depth: int = 1) -> int:
-    # TODO: 根节点深度应从 0 起算（而非 1）！
+    # TODO: 根节点深度应从 0 起算（而非 1）。
     if root is None:
         return -1
     if root.val == target:
@@ -42,4 +42,4 @@ if __name__ == "__main__":
     leaf = TreeNode(1)
     assert tree_height(leaf) == 0
     assert node_depth(leaf, 1) == 0
-    print("示例断言通过！")
+    print("示例断言通过。")

@@ -30,4 +30,4 @@ if __name__ == "__main__":
     data = [1, 2, 3, 4, 5, 6, 7]
     floyd_heapify_max(data)
     assert all(data[i] >= data[2 * i + 1] for i in range(len(data) // 2))
-    print("示例断言通过！")
+    print("示例断言通过。")

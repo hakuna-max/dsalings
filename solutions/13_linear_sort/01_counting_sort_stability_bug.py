@@ -30,4 +30,4 @@ def counting_sort_records(
 if __name__ == "__main__":
     recs = [(2, "a"), (1, "x"), (2, "b"), (1, "y"), (2, "c")]
     assert counting_sort_records(recs, 2) == [(1, "x"), (1, "y"), (2, "a"), (2, "b"), (2, "c")]
-    print("示例断言通过！")
+    print("示例断言通过。")
