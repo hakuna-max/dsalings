@@ -370,3 +370,471 @@ hints = [
   "【关键边界坑】必须同时检查 while fast is not None and fast.next is not None；若未相遇返回 None。注意返回值是入环节点对象本身（用 is 比较）。",
   "【核心步骤】相遇后令 ptr = head，与 slow 同步每次各走 1 步，while ptr is not slow: ptr = ptr.next; slow = slow.next；最终返回 ptr。",
 ]
+
+# =========================================================================
+# 模块 B（下）· 栈、队列与双端结构（L05–L06 + Quiz B，9 题）
+# =========================================================================
+
+[[exercises]]
+id = "l05_01_bracket_matching_bug"
+title = "修复多类型括号匹配三类边界漏判"
+module = "B"
+lecture = "L05"
+slide_slug = "l05-adt-and-stacks"
+node_id = "b20-bracket-matching-with-stack"
+textbook_ref = "4.2.3"
+kind = "bugfix"
+path = "exercises/05_stacks/01_bracket_matching_bug.py"
+solution = "solutions/05_stacks/01_bracket_matching_bug.py"
+check = "checks/05_stacks/01_bracket_matching_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】栈中保存尚未闭合的左括号；遇到右括号时，必须与栈顶（最近的左括号）配对。",
+  "【关键边界坑】括号匹配有三类典型错误：1) 空栈遇右括号；2) 左右括号类型错配；3) 遍历结束栈仍非空。",
+  "【核心步骤】遇到右括号时先检查 if not stack or stack.pop() != pairs[ch]: return False；遍历结束后返回 not stack。",
+]
+
+[[exercises]]
+id = "l05_02_rpn_operand_order_bug"
+title = "修复逆波兰求值减法/除法操作数颠倒"
+module = "B"
+lecture = "L05"
+slide_slug = "l05-adt-and-stacks"
+node_id = "b21-infix-to-postfix-and-rpn-eval"
+textbook_ref = "4.2.3"
+kind = "bugfix"
+path = "exercises/05_stacks/02_rpn_operand_order_bug.py"
+solution = "solutions/05_stacks/02_rpn_operand_order_bug.py"
+check = "checks/05_stacks/02_rpn_operand_order_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】LIFO 栈导致二元表达式 `lhs op rhs` 中后压入的 rhs 会先被弹出。",
+  "【关键边界坑】减法与除法不满足交换律；另外 Python 的 `//` 对负数向下取整，本题要求向零截断，应使用 `int(lhs / rhs)`。",
+  "【核心步骤】rhs = stack.pop(); lhs = stack.pop()；再按 lhs - rhs、int(lhs / rhs) 等顺序计算并压回结果栈。",
+]
+
+[[exercises]]
+id = "l05_03_valid_stack_sequence"
+title = "补全合法出栈序列判定模拟器"
+module = "B"
+lecture = "L05"
+slide_slug = "l05-adt-and-stacks"
+node_id = "b19-catalan-stack-permutations"
+textbook_ref = "4.2.1"
+kind = "skeleton"
+path = "exercises/05_stacks/03_valid_stack_sequence.py"
+solution = "solutions/05_stacks/03_valid_stack_sequence.py"
+check = "checks/05_stacks/03_valid_stack_sequence.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】模拟入栈过程：按 pushed 顺序逐个压栈，只要栈顶等于当前期望出栈元素 popped[j]，就贪心地立即弹出。",
+  "【关键边界坑】必须使用 while（而非 if）连续弹出栈顶匹配的多个元素；若两序列长度不等，直接返回 False。",
+  "【核心步骤】for x in pushed: stack.append(x); while stack and j < len(popped) and stack[-1] == popped[j]: stack.pop(); j += 1；返回 j == len(popped)。",
+]
+
+[[exercises]]
+id = "l05_04_monotonic_next_greater"
+title = "补全单调递减栈求右侧首个更大元素"
+module = "B"
+lecture = "L05"
+slide_slug = "l05-adt-and-stacks"
+node_id = "b23-monotonic-stack-pattern"
+textbook_ref = "4.2.3"
+kind = "skeleton"
+path = "exercises/05_stacks/04_monotonic_next_greater.py"
+solution = "solutions/05_stacks/04_monotonic_next_greater.py"
+check = "checks/05_stacks/04_monotonic_next_greater.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】维护一个存下标的单调栈，使对应元素从栈底到栈顶非递增；每个下标最多入栈和出栈各一次，故总时间 O(n)。",
+  "【关键边界坑】本题要求严格更大的元素（nums[i] > nums[stack[-1]]），相等时不应弹出；未找到的位置保留默认值 -1。",
+  "【核心步骤】while stack and nums[i] > nums[stack[-1]]: idx = stack.pop(); ans[idx] = nums[i]；然后 stack.append(i)。",
+]
+
+[[exercises]]
+id = "l06_01_circular_queue_wrap"
+title = "补全 0-based 循环队列取模回绕"
+module = "B"
+lecture = "L06"
+slide_slug = "l06-queues-circular-and-deque"
+node_id = "b26-circular-queue-modulo-wrap"
+textbook_ref = "4.3.2"
+kind = "skeleton"
+path = "exercises/06_queues/01_circular_queue_wrap.py"
+solution = "solutions/06_queues/01_circular_queue_wrap.py"
+check = "checks/06_queues/01_circular_queue_wrap.py"
+timeout_sec = 2.0
+forbidden_calls = ["collections.deque", "list.pop0", "del_index0"]
+hints = [
+  "【思路与不变量】用定长数组 _data、队首指针 _head 和当前元素个数 _size 共同描述队列，彻底消除队空与队满二义性。",
+  "【关键边界坑】入队写入位置为 (_head + _size) % _capacity；出队时需先保存值并清空槽位（None），再推进 _head = (_head + 1) % _capacity。",
+  "【核心步骤】队满时 enqueue 抛 OverflowError；队空时 dequeue / peek 抛 IndexError；所有操作严格 O(1)。",
+]
+
+[[exercises]]
+id = "l06_02_two_stack_queue_bug"
+title = "修复双栈队列提前倾倒破坏 FIFO 顺序"
+module = "B"
+lecture = "L06"
+slide_slug = "l06-queues-circular-and-deque"
+node_id = "b27-two-stack-queue-amortized"
+textbook_ref = "4.3.3"
+kind = "bugfix"
+path = "exercises/06_queues/02_two_stack_queue_bug.py"
+solution = "solutions/06_queues/02_two_stack_queue_bug.py"
+check = "checks/06_queues/02_two_stack_queue_bug.py"
+timeout_sec = 2.0
+forbidden_calls = ["collections.deque", "list.pop0", "del_index0"]
+hints = [
+  "【思路与不变量】_in_stack 承接新入队元素，_out_stack 的栈顶永远是最早入队但尚未出队的元素。",
+  "【关键边界坑】如果 _out_stack 非空时仍把 _in_stack 倒进去，新元素会被压在旧元素上方，立刻破坏 FIFO 顺序并毁掉摊还 O(1)。",
+  "【核心步骤】在 _transfer() 中加上前提：if not self._out_stack: while self._in_stack: self._out_stack.append(self._in_stack.pop())。",
+]
+
+[[exercises]]
+id = "l06_03_sliding_window_max"
+title = "修复单调双端队列未剔除过期队首下标"
+module = "B"
+lecture = "L06"
+slide_slug = "l06-queues-circular-and-deque"
+node_id = "b29-monotonic-deque-sliding-window"
+textbook_ref = "4.3.3"
+kind = "bugfix"
+path = "exercises/06_queues/03_sliding_window_max.py"
+solution = "solutions/06_queues/03_sliding_window_max.py"
+check = "checks/06_queues/03_sliding_window_max.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】双端队列中存放下标，且对应数值从队首到队尾严格递减，同时所有下标均须落在当前窗口 [i - k + 1, i] 内。",
+  "【关键边界坑】在严格递减序列中，队尾永远不会弹出旧元素，如果忘记剔除过期队首 dq[0] <= i - k，队首会一直滞留历史最大值。",
+  "【核心步骤】每轮循环在入队 i 之前（或之后记录答案前）执行：while dq and dq[0] <= i - k: dq.popleft()。",
+]
+
+[[exercises]]
+id = "l06_04_deque_doubly_linked"
+title = "补全双哨兵双向链表实现双端队列"
+module = "B"
+lecture = "L06"
+slide_slug = "l06-queues-circular-and-deque"
+node_id = "b28-deque-adt-and-block-structure"
+textbook_ref = "4.3.3"
+kind = "skeleton"
+path = "exercises/06_queues/04_deque_doubly_linked.py"
+solution = "solutions/06_queues/04_deque_doubly_linked.py"
+check = "checks/06_queues/04_deque_doubly_linked.py"
+timeout_sec = 2.0
+forbidden_calls = ["collections.deque", "list.pop0", "del_index0"]
+hints = [
+  "【思路与不变量】使用永久头哨兵 _head 与永久尾哨兵 _tail（空表时 _head.next is _tail 且 _tail.prev is _head），所有插删均无空表特判。",
+  "【关键边界坑】向两个相邻节点 (left_node, right_node) 中间插入新节点时，必须同步更新 4 条指针；摘除节点时同样维护前驱后继双向一致。",
+  "【核心步骤】提炼内部辅助方法 _insert_between(val, pred, succ) 和 _unlink(node)，四个双端操作均可一行复用，严格 O(1)。",
+]
+
+[[exercises]]
+id = "quiz_b_linear"
+title = "模块 B 综合 Quiz：手写 O(1) LRU 缓存"
+module = "B"
+lecture = "L06"
+slide_slug = "l06-queues-circular-and-deque"
+node_id = "b13-doubly-linked-list-and-sentinels"
+textbook_ref = "3.5–4.3"
+kind = "quiz"
+path = "exercises/quizzes/quiz_b_linear.py"
+solution = "solutions/quizzes/quiz_b_linear.py"
+check = "checks/quizzes/quiz_b_linear.py"
+timeout_sec = 2.0
+forbidden_calls = ["collections.OrderedDict", "collections.deque", "list.pop0"]
+hints = [
+  "【思路与不变量】哈希表 dict 维护 key -> 节点 的 O(1) 定位；双哨兵双向链表按最近使用顺序排列（例如队首最新、队尾最旧）。",
+  "【关键边界坑】put(key, value) 命中已有键时需原地更新 value 并移至最近使用端，不可增加缓存长度；超出容量时既要摘除最旧节点也要从 dict 中删除其 key。",
+  "【核心步骤】复用 _remove(node) 与 _push_front(node)：get 命中时移到队首；put 满容量时弹出 _tail.prev 并 del self._map[evicted.key]。",
+]
+
+# =========================================================================
+# 模块 C · 树、二叉搜索树与 AVL 平衡树（L07–L09 + Quiz C，14 题）
+# =========================================================================
+
+[[exercises]]
+id = "l07_01_tree_height_convention"
+title = "修复树高与深度递归的统一口径错误"
+module = "C"
+lecture = "L07"
+slide_slug = "l07-trees-and-binary-tree-properties"
+node_id = "c02-tree-terminology-and-height-convention"
+textbook_ref = "5.1.2"
+kind = "bugfix"
+path = "exercises/07_trees/01_tree_height_convention.py"
+solution = "solutions/07_trees/01_tree_height_convention.py"
+check = "checks/07_trees/01_tree_height_convention.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】课程统一口径：路径长度计边的数量；空树高度 -1，叶节点高度 0，根节点深度 0，层号从第 1 层起算。",
+  "【关键边界坑】若空树高度误返回 0，会导致叶节点高度变成 1（错把节点数当边数）；若根节点初始深度传 1，整棵树深度都会偏大 1。",
+  "【核心步骤】tree_height(None) 返回 -1，其余返回 1 + max(hL, hR)；node_depth 从 depth=0 开始向下递归，未找到返回 -1。",
+]
+
+[[exercises]]
+id = "l07_02_cbt_0based_mapping"
+title = "补全完全二叉树 0-based 顺序数组映射"
+module = "C"
+lecture = "L07"
+slide_slug = "l07-trees-and-binary-tree-properties"
+node_id = "c05-cbt-array-mapping-0based"
+textbook_ref = "5.2.4"
+kind = "skeleton"
+path = "exercises/07_trees/02_cbt_0based_mapping.py"
+solution = "solutions/07_trees/02_cbt_0based_mapping.py"
+check = "checks/07_trees/02_cbt_0based_mapping.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】0-based 下标下，节点 i 的父节点与左右孩子有严格代数映射，同时需要区分越界情形（返回 None 或 -1）。",
+  "【关键边界坑】根节点 i == 0 无父节点（返回 None）；左/右孩子下标 >= n 时不存在（返回 None）；n <= 1 时无非叶节点（返回 -1）；空树高度 -1。",
+  "【核心步骤】parent = (i - 1) // 2；left = 2 * i + 1；right = 2 * i + 2；last_non_leaf = n // 2 - 1；cbt_height = n.bit_length() - 1（n == 0 时返回 -1）。",
+]
+
+[[exercises]]
+id = "l07_03_lcrs_general_tree"
+title = "补全左孩子右兄弟（LCRS）多叉树度量"
+module = "C"
+lecture = "L07"
+slide_slug = "l07-trees-and-binary-tree-properties"
+node_id = "c07-general-tree-lcrs-representation"
+textbook_ref = "5.2.4"
+kind = "skeleton"
+path = "exercises/07_trees/03_lcrs_general_tree.py"
+solution = "solutions/07_trees/03_lcrs_general_tree.py"
+check = "checks/07_trees/03_lcrs_general_tree.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】LCRS 中，first_child 指针表示深度 +1 的下一代长子，next_sibling 指针表示深度不变的同辈兄弟。",
+  "【关键边界坑】计算高度时，切忌对 next_sibling 也加 1！只有沿 first_child 向下走才增加树高。",
+  "【核心步骤】lcrs_size(node) = 1 + size(first_child) + size(next_sibling)；lcrs_height(root) 返回单节点 0，遍历其所有孩子求 max(1 + lcrs_height(child))。",
+]
+
+[[exercises]]
+id = "l07_04_bom_cost_rollup"
+title = "补全多级供应链 BOM 树成本自底向上汇总"
+module = "C"
+lecture = "L07"
+slide_slug = "l07-trees-and-binary-tree-properties"
+node_id = "c08-tree-recursion-height-and-bom"
+textbook_ref = "5.2.4"
+kind = "skeleton"
+path = "exercises/07_trees/04_bom_cost_rollup.py"
+solution = "solutions/07_trees/04_bom_cost_rollup.py"
+check = "checks/07_trees/04_bom_cost_rollup.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】每个装配节点的总成本 = 本节点加工/自身单价 unit_cost + Σ (用量 qty × 子组件总成本)。",
+  "【关键边界坑】子组件自身可能又是包含下一级零件的装配体，因此不能只乘子组件的 unit_cost，而必须递归调用 total_bom_cost(child)。",
+  "【核心步骤】total = root.unit_cost；for child, qty in root.children: total += qty * total_bom_cost(child)；返回 total。",
+]
+
+[[exercises]]
+id = "l08_01_iterative_inorder"
+title = "补全显式栈非递归中序遍历"
+module = "C"
+lecture = "L08"
+slide_slug = "l08-tree-traversals-and-bst"
+node_id = "c10-tree-dfs-traversals-iterative"
+textbook_ref = "5.3.1"
+kind = "skeleton"
+path = "exercises/08_traversals_bst/01_iterative_inorder.py"
+solution = "solutions/08_traversals_bst/01_iterative_inorder.py"
+check = "checks/08_traversals_bst/01_iterative_inorder.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】模拟系统调用栈：沿左链一路压栈直到 None，弹出栈顶即完成左子树访问（访问当前节点），随后转向右子树。",
+  "【关键边界坑】深达 1500 层的偏斜树会触发 CPython RecursionError，本题必须用显式栈迭代实现。",
+  "【核心步骤】while curr is not None or stack: while curr: stack.append(curr); curr = curr.left；curr = stack.pop(); out.append(curr.val); curr = curr.right。",
+]
+
+[[exercises]]
+id = "l08_02_level_order_bug"
+title = "修复层序遍历未锁定层宽导致串层"
+module = "C"
+lecture = "L08"
+slide_slug = "l08-tree-traversals-and-bst"
+node_id = "c11-tree-bfs-level-order-traversal"
+textbook_ref = "5.3.2"
+kind = "bugfix"
+path = "exercises/08_traversals_bst/02_level_order_bug.py"
+solution = "solutions/08_traversals_bst/02_level_order_bug.py"
+check = "checks/08_traversals_bst/02_level_order_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】BFS 按层分组的关键是在每层开始时冻结当前队列长度 level_size = len(q)，确保本轮循环只弹出该层节点。",
+  "【关键边界坑】若直接写 while q: 而不锁定 level_size，新入队的下一层节点会与本层混入同一个列表。",
+  "【核心步骤】在 while q: 内先 level_size = len(q)，再用 for _ in range(level_size): 弹出节点收集到 level 并将其非空左右孩子入队。",
+]
+
+[[exercises]]
+id = "l08_03_reconstruct_pre_in"
+title = "补全前序 + 中序 Theta(n) 唯一重建二叉树"
+module = "C"
+lecture = "L08"
+slide_slug = "l08-tree-traversals-and-bst"
+node_id = "c12-unique-tree-reconstruction"
+textbook_ref = "5.3.1"
+kind = "skeleton"
+path = "exercises/08_traversals_bst/03_reconstruct_pre_in.py"
+solution = "solutions/08_traversals_bst/03_reconstruct_pre_in.py"
+check = "checks/08_traversals_bst/03_reconstruct_pre_in.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】前序序列首元素即当前子树根节点；在中序序列中定位根节点下标可精确划分左右子树节点数 left_size。",
+  "【关键边界坑】每次在 inorder 中线性查找根下标并切片拷贝子数组会导致 O(n^2)；应预先构建哈希表 in_pos = {v: i for i, v in enumerate(inorder)} 并传递下标区间。",
+  "【核心步骤】build(pre_l, pre_r, in_l, in_r)：root_val = preorder[pre_l]；mid = in_pos[root_val]；left_size = mid - in_l，分别递归构建左 [pre_l+1, pre_l+left_size] 与右子树。",
+]
+
+[[exercises]]
+id = "l08_04_bst_validate_bug"
+title = "修复 BST 校验只检查直接父子的误区"
+module = "C"
+lecture = "L08"
+slide_slug = "l08-tree-traversals-and-bst"
+node_id = "c13-bst-invariant-and-inorder-monotonicity"
+textbook_ref = "5.4.1"
+kind = "bugfix"
+path = "exercises/08_traversals_bst/04_bst_validate_bug.py"
+solution = "solutions/08_traversals_bst/04_bst_validate_bug.py"
+check = "checks/08_traversals_bst/04_bst_validate_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】BST 约束是全局的：左子树中所有节点必须严格小于根，右子树中所有节点必须严格大于根（而不仅仅是直接孩子）。",
+  "【关键边界坑】反例 [10, 5, 15, None, None, 6, 20] 中 6 < 15 看似局部合法，却小于祖父 10，违反全局 BST 不变量。",
+  "【核心步骤】递归辅助函数 helper(node, low, high)：校验 (low is None or node.val > low) and (high is None or node.val < high)，向左传 (low, node.val)，向右传 (node.val, high)。",
+]
+
+[[exercises]]
+id = "l08_05_bst_range_pruning"
+title = "补全 BST 区间查询 [low, high] 子树剪枝"
+module = "C"
+lecture = "L08"
+slide_slug = "l08-tree-traversals-and-bst"
+node_id = "c15-bst-range-query-pruning"
+textbook_ref = "5.4.2"
+kind = "skeleton"
+path = "exercises/08_traversals_bst/05_bst_range_pruning.py"
+solution = "solutions/08_traversals_bst/05_bst_range_pruning.py"
+check = "checks/08_traversals_bst/05_bst_range_pruning.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】利用中序有序性与值域剪枝，在 O(h + k) 时间内升序收集所有满足 low <= v <= high 的键。",
+  "【关键边界坑】每个节点只读取一次 node.val（存入局部变量 v）；若 v <= low 无需进入左子树，若 v >= high 无需进入右子树，否则会退化为全树扫描。",
+  "【核心步骤】if v > low: dfs(node.left)；if low <= v <= high: out.append(v)；if v < high: dfs(node.right)。",
+]
+
+[[exercises]]
+id = "l08_06_bst_delete_two_children"
+title = "修复 BST 双子节点删除漏删后继节点 Bug"
+module = "C"
+lecture = "L08"
+slide_slug = "l08-tree-traversals-and-bst"
+node_id = "c16-bst-deletion-three-cases"
+textbook_ref = "5.4.2"
+kind = "bugfix"
+path = "exercises/08_traversals_bst/06_bst_delete_two_children.py"
+solution = "solutions/08_traversals_bst/06_bst_delete_two_children.py"
+check = "checks/08_traversals_bst/06_bst_delete_two_children.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】BST 删除分三类：0 子节点直接返回 None；1 子节点直接返回非空子树；2 子节点用右子树最小节点（中序后继）替换值后再从右子树删除该后继。",
+  "【关键边界坑】只复制 succ.val 而不递归删除右子树中的 succ，会导致树中出现重复键并破坏严格 BST 不变量。",
+  "【核心步骤】定位 succ = root.right 一路向左；令 root.val = succ.val；并更新 root.right = bst_delete(root.right, succ.val)。",
+]
+
+[[exercises]]
+id = "l09_01_avl_bf_and_height_bug"
+title = "修复 AVL 平衡因子符号与单旋高度更新顺序"
+module = "C"
+lecture = "L09"
+slide_slug = "l09-avl-balanced-trees"
+node_id = "c20-avl-single-rotations-ll-rr"
+textbook_ref = "5.5.2"
+kind = "bugfix"
+path = "exercises/09_avl/01_avl_bf_and_height_bug.py"
+solution = "solutions/09_avl/01_avl_bf_and_height_bug.py"
+check = "checks/09_avl/01_avl_bf_and_height_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】课程统一口径：空树高度 -1，叶节点高度 0，平衡因子 BF(v) = height(v.left) - height(v.right)。",
+  "【关键边界坑】旋转后原根 z 降为新根 y 的子节点；若先更新 y.height，会读到 z 尚未更新的旧高度，导致整棵子树高度缓存错乱。",
+  "【核心步骤】修正 balance_factor 为 node_height(node.left) - node_height(node.right)；rotate_right / rotate_left 内先 update_height(z)，再 update_height(y)。",
+]
+
+[[exercises]]
+id = "l09_02_avl_double_rotation"
+title = "补全 AVL 四型失衡分发与 LR/RL 双旋转"
+module = "C"
+lecture = "L09"
+slide_slug = "l09-avl-balanced-trees"
+node_id = "c21-avl-double-rotations-lr-rl"
+textbook_ref = "5.5.2"
+kind = "skeleton"
+path = "exercises/09_avl/02_avl_double_rotation.py"
+solution = "solutions/09_avl/02_avl_double_rotation.py"
+check = "checks/09_avl/02_avl_double_rotation.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】设 bf = balance_factor(node) = h(L) - h(R)。仅当 |bf| == 2 时失衡，通过较高一侧子节点的 BF 符号判断单旋或双旋。",
+  "【关键边界坑】LL（bf > 1 且左子 bf >= 0）单右旋；LR（bf > 1 且左子 bf < 0）先左旋左子再右旋根；RR 与 RL 完全对称。",
+  "【核心步骤】在进入旋转判断之前先 update_height(node)；最后返回旋转后的新子树根。",
+]
+
+[[exercises]]
+id = "l09_03_avl_insert_rebalance"
+title = "补全 AVL 插入回溯更新与对数树高审计"
+module = "C"
+lecture = "L09"
+slide_slug = "l09-avl-balanced-trees"
+node_id = "c23-avl-insert-rebalance-walk"
+textbook_ref = "5.5.2"
+kind = "skeleton"
+path = "exercises/09_avl/03_avl_insert_rebalance.py"
+solution = "solutions/09_avl/03_avl_insert_rebalance.py"
+check = "checks/09_avl/03_avl_insert_rebalance.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】按 BST 规则递归插入叶端，在回溯路径上逐节点更新高度并调用 rebalance(node) 恢复 BF ∈ {-1, 0, +1}。",
+  "【关键边界坑】插入已存在的重复键时保持集合语义（不新增节点，直接返回原 node）；别忘了将 self.root 赋值为 _insert(self.root, key) 的返回值。",
+  "【核心步骤】连续有序插入 1..1000 后，平衡树树高必满足 height <= floor(1.44 * log2(n + 2))（远小于退化链表的 999）。",
+]
+
+[[exercises]]
+id = "quiz_c_trees"
+title = "模块 C 综合 Quiz：AVL 自平衡价格区间索引"
+module = "C"
+lecture = "L09"
+slide_slug = "l09-avl-balanced-trees"
+node_id = "c23-avl-insert-rebalance-walk"
+textbook_ref = "5.4–5.5"
+kind = "quiz"
+path = "exercises/quizzes/quiz_c_trees.py"
+solution = "solutions/quizzes/quiz_c_trees.py"
+check = "checks/quizzes/quiz_c_trees.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】组合 AVL 插入自平衡与 BST 剪枝区间查询：即使价格按递增顺序批量写入，树高仍严格保持 O(log n)。",
+  "【关键边界坑】query_range 中每个节点只读一次 node.val 并存入局部变量 v，避免重复计入访问次数；按 v > low 剪枝左子树、v < high 剪枝右子树。",
+  "【核心步骤】add_price 忽略重复价格并在回溯时更新 height 与 LL/LR/RR/RL 旋转；query_range 返回升序区间列表。",
+]

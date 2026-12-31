@@ -93,3 +93,188 @@ def assert_same_node_ids(
             message=f"{prefix}原地节点复用校验失败（丢失原节点 {missing} 个，新建/多余节点 {extra} 个）",
             detail="本题要求在原链表节点上直接修改 next 指针，不得创建新的 ListNode 对象或丢失节点。",
         )
+
+
+class CountingTreeNode:
+    """Tree node that counts reads to `.val` for deterministic pruning checks."""
+
+    def __init__(
+        self,
+        val: Any,
+        left: Any = None,
+        right: Any = None,
+        height: int = 0,
+        counter: dict[str, int] | None = None,
+    ) -> None:
+        self._val = val
+        self.left = left
+        self.right = right
+        self.height = height
+        self._counter = counter if counter is not None else {"visits": 0}
+
+    @property
+    def val(self) -> Any:
+        self._counter["visits"] = self._counter.get("visits", 0) + 1
+        return self._val
+
+    @val.setter
+    def val(self, value: Any) -> None:
+        self._val = value
+
+    @property
+    def raw_val(self) -> Any:
+        return self._val
+
+
+def tree_preorder(root: Any | None, max_nodes: int = 10000) -> list[Any]:
+    """Cycle-safe preorder traversal returning node values."""
+    if root is None:
+        return []
+    out: list[Any] = []
+    seen: set[int] = set()
+    stack: list[Any] = [root]
+    while stack:
+        node = stack.pop()
+        nid = id(node)
+        if nid in seen:
+            raise CheckFailure(
+                message="检测到二叉树中存在环路引用",
+                detail="请检查旋转或指针重挂逻辑，避免子节点回指祖先节点。",
+            )
+        if len(out) >= max_nodes:
+            raise CheckFailure(f"二叉树节点数超过安全上限 {max_nodes}，疑似存在环路")
+        seen.add(nid)
+        out.append(node.val)
+        if node.right is not None:
+            stack.append(node.right)
+        if node.left is not None:
+            stack.append(node.left)
+    return out
+
+
+def tree_inorder(root: Any | None, max_nodes: int = 10000) -> list[Any]:
+    """Cycle-safe inorder traversal returning node values."""
+    out: list[Any] = []
+    seen: set[int] = set()
+    stack: list[Any] = []
+    curr = root
+    while curr is not None or stack:
+        while curr is not None:
+            nid = id(curr)
+            if nid in seen:
+                raise CheckFailure(
+                    message="检测到二叉树中存在环路引用",
+                    detail="请检查旋转或指针重挂逻辑，避免子节点回指祖先节点。",
+                )
+            if len(seen) >= max_nodes:
+                raise CheckFailure(f"二叉树节点数超过安全上限 {max_nodes}，疑似存在环路")
+            seen.add(nid)
+            stack.append(curr)
+            curr = curr.left
+        curr = stack.pop()
+        out.append(curr.val)
+        curr = curr.right
+    return out
+
+
+def assert_bst_invariant(
+    root: Any | None,
+    context: str = "",
+    max_nodes: int = 10000,
+) -> list[Any]:
+    """Verify strict BST global ordering (no duplicates, no cycles); return inorder values."""
+    prefix = f"[{context}] " if context else ""
+    seen: set[int] = set()
+    inorder_vals: list[Any] = []
+    # Explicit stack stores (node, low, high, entered) to avoid recursion limits
+    stack: list[tuple[Any, Any, Any, bool]] = []
+    if root is not None:
+        stack.append((root, None, None, False))
+    while stack:
+        node, low, high, entered = stack.pop()
+        if entered:
+            inorder_vals.append(node.raw_val if isinstance(node, CountingTreeNode) else node.val)
+            continue
+        nid = id(node)
+        if nid in seen:
+            raise CheckFailure(
+                message=f"{prefix}检测到 BST 存在环路引用",
+                detail="请检查指针修改顺序，避免形成循环引用。",
+            )
+        if len(seen) >= max_nodes:
+            raise CheckFailure(f"{prefix}BST 节点数超过安全上限 {max_nodes}")
+        seen.add(nid)
+        v = node.raw_val if isinstance(node, CountingTreeNode) else node.val
+        if low is not None and not (v > low):
+            raise CheckFailure(
+                message=f"{prefix}BST 有序不变量被破坏：节点 {v} 不满足严格大于下界 {low}",
+                detail="请记住 BST 要求整棵右子树所有节点都严格大于祖先键。",
+            )
+        if high is not None and not (v < high):
+            raise CheckFailure(
+                message=f"{prefix}BST 有序不变量被破坏：节点 {v} 不满足严格小于上界 {high}",
+                detail="请记住 BST 要求整棵左子树所有节点都严格小于祖先键。",
+            )
+        if node.right is not None:
+            stack.append((node.right, v, high, False))
+        stack.append((node, low, high, True))
+        if node.left is not None:
+            stack.append((node.left, low, v, False))
+    return inorder_vals
+
+
+def assert_avl_invariant(
+    root: Any | None,
+    context: str = "",
+    max_nodes: int = 10000,
+) -> tuple[int, int, list[Any]]:
+    """Verify AVL ordering, cycle freedom, cached `.height`, and `BF = hL - hR in {-1,0,1}`.
+
+    Returns `(height, count, inorder_vals)` using course convention: empty height = -1, leaf = 0.
+    """
+    prefix = f"[{context}] " if context else ""
+    if root is None:
+        return (-1, 0, [])
+
+    inorder_vals = assert_bst_invariant(root, context=context, max_nodes=max_nodes)
+    seen: set[int] = set()
+    postorder: list[Any] = []
+    stack: list[tuple[Any, bool]] = [(root, False)]
+    while stack:
+        node, expanded = stack.pop()
+        if expanded:
+            postorder.append(node)
+            continue
+        nid = id(node)
+        if nid in seen:
+            raise CheckFailure(f"{prefix}检测到 AVL 树存在环路引用")
+        if len(seen) >= max_nodes:
+            raise CheckFailure(f"{prefix}AVL 树节点数超过安全上限 {max_nodes}")
+        seen.add(nid)
+        stack.append((node, True))
+        if node.right is not None:
+            stack.append((node.right, False))
+        if node.left is not None:
+            stack.append((node.left, False))
+
+    heights: dict[int, int] = {}
+    for node in postorder:
+        hl = heights[id(node.left)] if node.left is not None else -1
+        hr = heights[id(node.right)] if node.right is not None else -1
+        expected_h = 1 + (hl if hl >= hr else hr)
+        val = node.raw_val if isinstance(node, CountingTreeNode) else node.val
+        cached_h = getattr(node, "height", None)
+        if cached_h != expected_h:
+            raise CheckFailure(
+                message=f"{prefix}AVL 节点 {val} 的缓存高度 height={cached_h} 错误，实际应为 {expected_h}",
+                detail="课程口径：空树高度 -1、叶节点高度 0；旋转时必须先更新低层原根节点高度，再更新新根节点高度。",
+            )
+        bf = hl - hr
+        if bf < -1 or bf > 1:
+            raise CheckFailure(
+                message=f"{prefix}AVL 节点 {val} 失衡：BF(v)=h(L)-h(R)={bf}",
+                detail="合法 AVL 平衡因子必须满足 BF ∈ {-1, 0, +1}。",
+            )
+        heights[id(node)] = expected_h
+
+    return (heights[id(root)], len(postorder), inorder_vals)

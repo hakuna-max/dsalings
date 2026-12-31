@@ -11,7 +11,14 @@ from pathlib import Path
 from checks._lib.ast_guard import check_forbidden
 from checks._lib.counters import CallTracker, ComparisonCounter, TrackedArray, TrackedInt
 from checks._lib.diagnostics import CheckFailure
-from checks._lib.invariants import assert_same_node_ids, build_list, to_python_list
+from checks._lib.invariants import (
+    CountingTreeNode,
+    assert_avl_invariant,
+    assert_bst_invariant,
+    assert_same_node_ids,
+    build_list,
+    to_python_list,
+)
 from dsalings.manifest import load_manifest, parse_toml_fallback
 from dsalings.state import StateStore
 from dsalings.watcher import FileWatcher
@@ -25,6 +32,20 @@ class _Node:
         self.next = next
 
 
+class _TreeNode:
+    def __init__(
+        self,
+        val: int,
+        left: "_TreeNode | None" = None,
+        right: "_TreeNode | None" = None,
+        height: int = 0,
+    ) -> None:
+        self.val = val
+        self.left = left
+        self.right = right
+        self.height = height
+
+
 class ManifestParserTests(unittest.TestCase):
     def test_fallback_matches_tomllib_on_real_manifest(self) -> None:
         import tomllib
@@ -32,11 +53,11 @@ class ManifestParserTests(unittest.TestCase):
         raw = (REPO_ROOT / "exercises.toml").read_text(encoding="utf-8")
         self.assertEqual(parse_toml_fallback(raw), tomllib.loads(raw))
 
-    def test_load_manifest_has_18_exercises(self) -> None:
+    def test_load_manifest_count(self) -> None:
         course, exercises = load_manifest(REPO_ROOT)
         self.assertTrue(course.learn_base_url.startswith("https://"))
-        self.assertEqual(len(exercises), 18)
-        self.assertEqual(len({e.id for e in exercises}), 18)
+        self.assertEqual(len(exercises), 41)
+        self.assertEqual(len({e.id for e in exercises}), 41)
 
 
 class StateStoreTests(unittest.TestCase):
@@ -69,6 +90,10 @@ class AstGuardTests(unittest.TestCase):
             check_forbidden("import bisect\n", ["bisect"])
         with self.assertRaises(CheckFailure):
             check_forbidden("from collections import deque\n", ["collections.deque"])
+        with self.assertRaises(CheckFailure):
+            check_forbidden("from collections import OrderedDict\n", ["collections.OrderedDict"])
+        with self.assertRaises(CheckFailure):
+            check_forbidden("import collections\nx = collections.OrderedDict()\n", ["collections.OrderedDict"])
         with self.assertRaises(CheckFailure):
             check_forbidden("def f(a):\n    return sorted(a)\n", ["sorted"])
         with self.assertRaises(CheckFailure):
@@ -134,6 +159,48 @@ class CountersAndInvariantsTests(unittest.TestCase):
         cyc_head, _ = build_list(_Node, [1, 2, 3], cycle_pos=1)
         with self.assertRaises(CheckFailure):
             to_python_list(cyc_head)
+
+    def test_bst_and_avl_invariants(self) -> None:
+        valid_bst = _TreeNode(10, _TreeNode(5), _TreeNode(15, _TreeNode(12), _TreeNode(20)))
+        self.assertEqual(assert_bst_invariant(valid_bst), [5, 10, 12, 15, 20])
+
+        grandparent_bad = _TreeNode(10, _TreeNode(5), _TreeNode(15, _TreeNode(6), _TreeNode(20)))
+        with self.assertRaises(CheckFailure):
+            assert_bst_invariant(grandparent_bad)
+
+        dup_bad = _TreeNode(10, _TreeNode(10), None)
+        with self.assertRaises(CheckFailure):
+            assert_bst_invariant(dup_bad)
+
+        valid_avl = _TreeNode(
+            10,
+            _TreeNode(5, height=0),
+            _TreeNode(15, _TreeNode(12, height=0), height=1),
+            height=2,
+        )
+        self.assertEqual(assert_avl_invariant(valid_avl), (2, 4, [5, 10, 12, 15]))
+
+        stale_height = _TreeNode(10, _TreeNode(5, height=0), None, height=0)
+        with self.assertRaises(CheckFailure):
+            assert_avl_invariant(stale_height)
+
+        unbalanced = _TreeNode(
+            30,
+            _TreeNode(20, _TreeNode(10, height=0), None, height=1),
+            None,
+            height=2,
+        )
+        with self.assertRaises(CheckFailure):
+            assert_avl_invariant(unbalanced)
+
+    def test_counting_tree_node_visits(self) -> None:
+        counter = {"visits": 0}
+        node = CountingTreeNode(42, counter=counter)
+        self.assertEqual(node.raw_val, 42)
+        self.assertEqual(counter["visits"], 0)
+        self.assertEqual(node.val, 42)
+        self.assertEqual(node.val, 42)
+        self.assertEqual(counter["visits"], 2)
 
 
 class FileWatcherTests(unittest.TestCase):
