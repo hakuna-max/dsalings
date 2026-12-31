@@ -9,13 +9,16 @@ import unittest
 from pathlib import Path
 
 from checks._lib.ast_guard import check_forbidden
-from checks._lib.counters import CallTracker, ComparisonCounter, TrackedArray, TrackedInt
+from checks._lib.counters import CallTracker, ComparisonCounter, TrackedArray, TrackedInt, TrackedRecord
 from checks._lib.diagnostics import CheckFailure
 from checks._lib.invariants import (
     CountingTreeNode,
     assert_avl_invariant,
     assert_bst_invariant,
+    assert_max_heap,
+    assert_min_heap,
     assert_same_node_ids,
+    assert_stable_sorted,
     build_list,
     to_python_list,
 )
@@ -56,8 +59,8 @@ class ManifestParserTests(unittest.TestCase):
     def test_load_manifest_count(self) -> None:
         course, exercises = load_manifest(REPO_ROOT)
         self.assertTrue(course.learn_base_url.startswith("https://"))
-        self.assertEqual(len(exercises), 41)
-        self.assertEqual(len({e.id for e in exercises}), 41)
+        self.assertEqual(len(exercises), 60)
+        self.assertEqual(len({e.id for e in exercises}), 60)
 
 
 class StateStoreTests(unittest.TestCase):
@@ -201,6 +204,31 @@ class CountersAndInvariantsTests(unittest.TestCase):
         self.assertEqual(node.val, 42)
         self.assertEqual(node.val, 42)
         self.assertEqual(counter["visits"], 2)
+
+    def test_heap_and_stability_invariants(self) -> None:
+        assert_max_heap([10, 8, 9, 3, 5, 7])
+        with self.assertRaises(CheckFailure):
+            assert_max_heap([10, 8, 12, 3])
+        assert_min_heap([1, 4, 3, 7, 8, 5])
+        with self.assertRaises(CheckFailure):
+            assert_min_heap([5, 4, 3])
+
+        counter = ComparisonCounter()
+        orig = [
+            TrackedRecord(2, 0, counter),
+            TrackedRecord(1, 1, counter),
+            TrackedRecord(2, 2, counter),
+        ]
+        self.assertEqual(counter.comparisons, 0)
+        good_sorted = [orig[1], orig[0], orig[2]]
+        assert_stable_sorted(orig, good_sorted)
+        self.assertEqual(counter.comparisons, 0)
+        self.assertTrue(orig[0] == orig[2])
+        self.assertEqual(counter.comparisons, 1)
+
+        unstable = [orig[1], orig[2], orig[0]]
+        with self.assertRaises(CheckFailure):
+            assert_stable_sorted(orig, unstable)
 
 
 class FileWatcherTests(unittest.TestCase):

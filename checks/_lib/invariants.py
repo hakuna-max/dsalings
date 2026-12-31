@@ -278,3 +278,98 @@ def assert_avl_invariant(
         heights[id(node)] = expected_h
 
     return (heights[id(root)], len(postorder), inorder_vals)
+
+
+def assert_max_heap(data: list[Any], context: str = "") -> None:
+    """Verify 0-based binary max-heap order: `data[parent] >= data[child]`."""
+    prefix = f"[{context}] " if context else ""
+    n = len(data)
+    for i in range(n // 2):
+        left = 2 * i + 1
+        right = 2 * i + 2
+        if left < n and data[i] < data[left]:
+            raise CheckFailure(
+                message=f"{prefix}最大堆堆序被破坏：父节点 [{i}]={data[i]} < 左孩子 [{left}]={data[left]}",
+                detail="课程口径：自定义二叉堆默认指最大堆（父 >= 子），下标采用 0-based。",
+            )
+        if right < n and data[i] < data[right]:
+            raise CheckFailure(
+                message=f"{prefix}最大堆堆序被破坏：父节点 [{i}]={data[i]} < 右孩子 [{right}]={data[right]}",
+                detail="下沉时必须在左右孩子中选择较大者与父节点比较并交换。",
+            )
+
+
+def assert_min_heap(data: list[Any], context: str = "") -> None:
+    """Verify 0-based binary min-heap order: `data[parent] <= data[child]`."""
+    prefix = f"[{context}] " if context else ""
+    n = len(data)
+    for i in range(n // 2):
+        left = 2 * i + 1
+        right = 2 * i + 2
+        if left < n and data[i] > data[left]:
+            raise CheckFailure(
+                message=f"{prefix}最小堆堆序被破坏：父节点 [{i}]={data[i]} > 左孩子 [{left}]={data[left]}",
+            )
+        if right < n and data[i] > data[right]:
+            raise CheckFailure(
+                message=f"{prefix}最小堆堆序被破坏：父节点 [{i}]={data[i]} > 右孩子 [{right}]={data[right]}",
+            )
+
+
+def assert_stable_sorted(
+    original: list[Any],
+    result: list[Any],
+    key: Callable[[Any], Any] | None = None,
+    context: str = "",
+) -> None:
+    """Verify `result` is stably sorted non-decreasingly relative to `original`.
+
+    Supports `TrackedRecord` directly (comparing raw `.key` and `.tag` without
+    touching comparison counters) as well as general objects via `id()`.
+    """
+    prefix = f"[{context}] " if context else ""
+    if len(result) != len(original):
+        raise CheckFailure(
+            message=f"{prefix}排序结果长度不匹配：返回 {len(result)}，期望 {len(original)}",
+        )
+    if not original:
+        return
+
+    from .counters import TrackedRecord
+
+    if key is None and all(isinstance(x, TrackedRecord) for x in original):
+        expected = sorted(original, key=lambda r: (r.key, r.tag))
+        for idx, (got_r, exp_r) in enumerate(zip(result, expected)):
+            if not isinstance(got_r, TrackedRecord):
+                raise CheckFailure(f"{prefix}排序结果第 {idx} 项不是原始元素对象")
+            if got_r.key != exp_r.key:
+                raise CheckFailure(
+                    message=f"{prefix}排序顺序错误：下标 {idx} 键为 {got_r.key}，期望 {exp_r.key}",
+                )
+            if got_r.tag != exp_r.tag:
+                raise CheckFailure(
+                    message=f"{prefix}排序稳定性被破坏：下标 {idx}（键 {got_r.key}）原始位置为 {got_r.tag}，期望 {exp_r.tag}",
+                    detail="合并/写回时必须保持等值元素的相对先后顺序（例如归并判断用 <=，计数排序倒序回填）。",
+                )
+        return
+
+    key_fn = key if key is not None else (lambda x: x)
+    orig_pos = {id(obj): idx for idx, obj in enumerate(original)}
+    if len(orig_pos) != len(original):
+        raise CheckFailure(f"{prefix}assert_stable_sorted 需要互不相同的原始对象引用")
+    seen_ids: set[int] = set()
+    for idx, obj in enumerate(result):
+        oid = id(obj)
+        if oid not in orig_pos or oid in seen_ids:
+            raise CheckFailure(f"{prefix}排序结果第 {idx} 项不是原始输入元素的无重排列")
+        seen_ids.add(oid)
+        if idx > 0:
+            prev_obj = result[idx - 1]
+            pk, ck = key_fn(prev_obj), key_fn(obj)
+            if ck < pk:
+                raise CheckFailure(f"{prefix}排序结果未满足非降序：下标 {idx - 1} ({pk}) > 下标 {idx} ({ck})")
+            if ck == pk and orig_pos[id(prev_obj)] > orig_pos[oid]:
+                raise CheckFailure(
+                    message=f"{prefix}排序稳定性被破坏：等值键 {ck} 的相对顺序发生翻转",
+                    detail="请确保等值元素维持原有先后次序。",
+                )

@@ -85,6 +85,71 @@ class TrackedInt:
         return f"TrackedInt({self.value})"
 
 
+class TrackedRecord:
+    """Record ordered strictly by `.key` while retaining original index `.tag`.
+
+    Enables simultaneous deterministic testing of sorting stability and
+    key-comparison counts without inflating the counter during assertions.
+    """
+
+    __slots__ = ("key", "tag", "_counter")
+
+    def __init__(self, key: int, tag: int, counter: ComparisonCounter) -> None:
+        self.key = int(key)
+        self.tag = int(tag)
+        self._counter = counter
+
+    def _unwrap_key(self, other: object) -> int | None:
+        if isinstance(other, TrackedRecord):
+            return other.key
+        return None
+
+    def __lt__(self, other: object) -> bool:
+        rhs = self._unwrap_key(other)
+        if rhs is None:
+            return NotImplemented
+        self._counter.comparisons += 1
+        return self.key < rhs
+
+    def __le__(self, other: object) -> bool:
+        rhs = self._unwrap_key(other)
+        if rhs is None:
+            return NotImplemented
+        self._counter.comparisons += 1
+        return self.key <= rhs
+
+    def __gt__(self, other: object) -> bool:
+        rhs = self._unwrap_key(other)
+        if rhs is None:
+            return NotImplemented
+        self._counter.comparisons += 1
+        return self.key > rhs
+
+    def __ge__(self, other: object) -> bool:
+        rhs = self._unwrap_key(other)
+        if rhs is None:
+            return NotImplemented
+        self._counter.comparisons += 1
+        return self.key >= rhs
+
+    def __eq__(self, other: object) -> bool:
+        rhs = self._unwrap_key(other)
+        if rhs is None:
+            return NotImplemented
+        self._counter.comparisons += 1
+        return self.key == rhs
+
+    def __ne__(self, other: object) -> bool:
+        rhs = self._unwrap_key(other)
+        if rhs is None:
+            return NotImplemented
+        self._counter.comparisons += 1
+        return self.key != rhs
+
+    def __repr__(self) -> str:
+        return f"TrackedRecord(key={self.key}, tag={self.tag})"
+
+
 class TrackedArray(Generic[T]):
     """Fixed-capacity 0-based array wrapper counting reads and writes."""
 
