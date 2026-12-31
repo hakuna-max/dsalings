@@ -19,6 +19,7 @@ from checks._lib.invariants import (
     assert_min_heap,
     assert_same_node_ids,
     assert_stable_sorted,
+    assert_valid_topological_order,
     build_list,
     to_python_list,
 )
@@ -59,8 +60,8 @@ class ManifestParserTests(unittest.TestCase):
     def test_load_manifest_count(self) -> None:
         course, exercises = load_manifest(REPO_ROOT)
         self.assertTrue(course.learn_base_url.startswith("https://"))
-        self.assertEqual(len(exercises), 60)
-        self.assertEqual(len({e.id for e in exercises}), 60)
+        self.assertEqual(len(exercises), 72)
+        self.assertEqual(len({e.id for e in exercises}), 72)
 
 
 class StateStoreTests(unittest.TestCase):
@@ -229,6 +230,15 @@ class CountersAndInvariantsTests(unittest.TestCase):
         unstable = [orig[1], orig[2], orig[0]]
         with self.assertRaises(CheckFailure):
             assert_stable_sorted(orig, unstable)
+
+    def test_topological_order_invariant(self) -> None:
+        edges = [(0, 1), (0, 2), (1, 3), (2, 3)]
+        assert_valid_topological_order(4, edges, [0, 1, 2, 3])
+        assert_valid_topological_order(4, edges, [0, 2, 1, 3])
+        with self.assertRaises(CheckFailure):
+            assert_valid_topological_order(4, edges, [0, 3, 1, 2])
+        with self.assertRaises(CheckFailure):
+            assert_valid_topological_order(4, edges, [0, 1, 2])
 
 
 class FileWatcherTests(unittest.TestCase):

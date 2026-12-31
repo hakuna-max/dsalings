@@ -94,6 +94,19 @@ python3 -m dsalings reset <id>           # 重置指定练习文件与进度标�
 
 ---
 
+## 课程覆盖全景（6 大模块 · 16 讲 · 72 题）
+
+| 模块 | 覆盖讲次与目录 | 题数 | 核心主题 |
+| :---: | :--- | :---: | :--- |
+| **A** | `01_recursion`、`02_complexity`、`quiz_a_foundations` | 9 | 二分不变式、递归/记忆化、循环步数、渐近阶、主定理 |
+| **B** | `03_arrays`、`04_linked_lists`、`05_stacks`、`06_queues`、`quiz_b_linear` | 18 | 动态数组摊还、链表指针/Floyd、栈/单调栈、循环队列/Deque、LRU |
+| **C** | `07_trees`、`08_traversals_bst`、`09_avl`、`quiz_c_trees` | 14 | 树高口径、LCRS/BOM、遍历重建、BST 剪枝/删除、AVL 平衡旋转 |
+| **D** | `10_hashing`、`11_heaps`、`quiz_d_hash_heap` | 10 | 滚动哈希、重哈希/墓碑、哈希契约、最大堆、Floyd、Top-K、对顶双堆 |
+| **E** | `12_comparison_sort`、`13_linear_sort`、`quiz_e_sorting` | 9 | 逆序对、稳定归并、三路快排、堆排序、计数/基数排序、Timsort |
+| **F** | `14_graphs_traversal`、`15_shortest_paths`、`16_mst_topo`、`quiz_f_graphs` | 12 | BFS/三色 DFS、二分图、Dijkstra/Bellman-Ford/Floyd/DAG、DSU、Kruskal、Kahn |
+
+---
+
 ## 维护者校验
 
 ```bash

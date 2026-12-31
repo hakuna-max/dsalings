@@ -1226,3 +1226,247 @@ hints = [
   "【关键边界坑】合并比较必须用 <= 保证稳定性且不误计相等键；不要修改传入的原列表，校验器会审计比较次数预算与 TrackedRecord 稳定性。",
   "【核心步骤】_merge_sort_count(seq) 返回 (sorted_seq, inv_count)：右半严格小于左半时累加 inv += len(left) - i。",
 ]
+
+# =========================================================================
+# 模块 F · 图模型、最短路与全局拓扑优化（L14–L16 + Quiz F，12 题）
+# =========================================================================
+
+[[exercises]]
+id = "l14_01_bfs_visited_timing_bug"
+title = "修复 BFS 出队才标 visited 导致重复入队"
+module = "F"
+lecture = "L14"
+slide_slug = "l14-graphs-representation-and-traversal"
+node_id = "f04-bfs-wavefront-and-implementation"
+textbook_ref = "9.3.2"
+kind = "bugfix"
+path = "exercises/14_graphs_traversal/01_bfs_visited_timing_bug.py"
+solution = "solutions/14_graphs_traversal/01_bfs_visited_timing_bug.py"
+check = "checks/14_graphs_traversal/01_bfs_visited_timing_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】BFS 队列中的每个可达顶点应当最多入队一次，这样才能保证严格 O(|V| + |E|) 时间与空间。",
+  "【关键边界坑】如果等到出队（popleft）时才把节点加入 visited，稠密图中的公共邻居会被多个前驱重复塞进队列。",
+  "【核心步骤】在把 start 入队时立刻 visited = {start}；拓展邻居时若 nxt not in visited，立刻执行 visited.add(nxt)、q.append(nxt)、enqueue_count += 1。",
+]
+
+[[exercises]]
+id = "l14_02_bfs_shortest_path"
+title = "补全 BFS 无权最短路径与前驱回溯"
+module = "F"
+lecture = "L14"
+slide_slug = "l14-graphs-representation-and-traversal"
+node_id = "f05-bfs-unweighted-shortest-path-proof"
+textbook_ref = "9.3.2"
+kind = "skeleton"
+path = "exercises/14_graphs_traversal/02_bfs_shortest_path.py"
+solution = "solutions/14_graphs_traversal/02_bfs_shortest_path.py"
+check = "checks/14_graphs_traversal/02_bfs_shortest_path.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】BFS 按距离层层推进，因此某个节点首次被发现时，对应的入队来源 parent[nxt] = u 必在某条无权最短路径上。",
+  "【关键边界坑】注意处理 start == goal（直接返回 [start]）、图中含环（用 parent 字典兼做 visited 去重）以及不可达情形（返回 None）。",
+  "【核心步骤】找到 goal 后沿 cur = goal 不断读取 cur = parent[cur] 直到 None，最后反转 path 列表返回。",
+]
+
+[[exercises]]
+id = "l14_03_dfs_3color_cycle_bug"
+title = "修复有向图二色判环误报菱形 DAG 为有环"
+module = "F"
+lecture = "L14"
+slide_slug = "l14-graphs-representation-and-traversal"
+node_id = "f07-dfs-edge-classification-and-cycle"
+textbook_ref = "9.3.1"
+kind = "bugfix"
+path = "exercises/14_graphs_traversal/03_dfs_3color_cycle_bug.py"
+solution = "solutions/14_graphs_traversal/03_dfs_3color_cycle_bug.py"
+check = "checks/14_graphs_traversal/03_dfs_3color_cycle_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】有向图存在环路 <=> DFS 过程中存在指向“当前仍在递归栈上（灰色）”节点的后向边。",
+  "【关键边界坑】二色法把“正在递归中”与“已完成搜索”混为一谈，遇到菱形 DAG（0->1, 0->2, 1->3, 2->3）时把横跨边误判成环路！",
+  "【核心步骤】维护 state 数组：0=白（未访问）、1=灰（递归栈中）、2=黑（已完成）。遇邻居 state[v] == 1 返回 True；state[v] == 0 继续递归；回溯结束置 state[u] = 2。",
+]
+
+[[exercises]]
+id = "l14_04_bipartite_coloring"
+title = "补全非连通无向图二分图双色判定"
+module = "F"
+lecture = "L14"
+slide_slug = "l14-graphs-representation-and-traversal"
+node_id = "f08-undirected-cc-and-bipartite-check"
+textbook_ref = "9.3.3 & 9.7.1"
+kind = "skeleton"
+path = "exercises/14_graphs_traversal/04_bipartite_coloring.py"
+solution = "solutions/14_graphs_traversal/04_bipartite_coloring.py"
+check = "checks/14_graphs_traversal/04_bipartite_coloring.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】无向图是二分图 <=> 可用 0/1 两种颜色对全部顶点染色且任意边两端异色（等价于无奇环）。",
+  "【关键边界坑】图可能不连通！只从 0 号顶点出发会漏掉其他连通分量里的奇环；自环 (u, u) 必然不是二分图。",
+  "【核心步骤】外层循环 for start in range(n): 若 color[start] == -1 则赋 0 并 BFS 拓展邻居：未染色则染 1 - color[u] 并入队；已染色且等于 color[u] 则返回 False。",
+]
+
+[[exercises]]
+id = "l15_01_dijkstra_lazy_skip_bug"
+title = "修复堆优化 Dijkstra 漏写惰性跳过过期堆项"
+module = "F"
+lecture = "L15"
+slide_slug = "l15-shortest-paths-algorithms"
+node_id = "f11-dijkstra-heap-optimization-and-lazy-skip"
+textbook_ref = "9.4.1"
+kind = "bugfix"
+path = "exercises/15_shortest_paths/01_dijkstra_lazy_skip_bug.py"
+solution = "solutions/15_shortest_paths/01_dijkstra_lazy_skip_bug.py"
+check = "checks/15_shortest_paths/01_dijkstra_lazy_skip_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】Python heapq 不支持 O(log n) 减键，工程惯用“重复压入更优 (dist, u)”策略；当旧记录出堆时必须立刻跳过。",
+  "【关键边界坑】漏写 if d > dist[u]: continue 会把同一个已定型顶点重复松弛很多次，使复杂度退化；同时要检验边权非负。",
+  "【核心步骤】在 heapq.heappop 后、expand_count += 1 之前加入：if d > dist[u]: continue。",
+]
+
+[[exercises]]
+id = "l15_02_bellman_ford_neg_cycle"
+title = "补全 Bellman-Ford 负权环检测与外汇套利"
+module = "F"
+lecture = "L15"
+slide_slug = "l15-shortest-paths-algorithms"
+node_id = "f13-negative-cycle-and-fx-arbitrage"
+textbook_ref = "9.4.2"
+kind = "skeleton"
+path = "exercises/15_shortest_paths/02_bellman_ford_neg_cycle.py"
+solution = "solutions/15_shortest_paths/02_bellman_ford_neg_cycle.py"
+check = "checks/15_shortest_paths/02_bellman_ford_neg_cycle.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】对全部边松弛 |V| - 1 轮后，若第 |V| 轮仍存在可从 src 到达且可继续松弛的边，则必存在可达负权环。",
+  "【关键边界坑】不可达负权环不应导致返回 None（松弛前检查 dist[u] < math.inf）；外汇套利需检测任意币种环乘积 > 1，即 -ln(rate) 之和 < 0，且要使用超级源点与容差 1e-12 避开浮点误差。",
+  "【核心步骤】has_fx_arbitrage：建图边权 w = -math.log(rate)，添加超级源点连向所有币种（权 0），调用 bellman_ford 检测是否返回 None。",
+]
+
+[[exercises]]
+id = "l15_03_floyd_k_loop_bug"
+title = "修复 Floyd-Warshall 中转点 k 放内层 Bug"
+module = "F"
+lecture = "L15"
+slide_slug = "l15-shortest-paths-algorithms"
+node_id = "f15-floyd-warshall-all-pairs-dp"
+textbook_ref = "9.4.3"
+kind = "bugfix"
+path = "exercises/15_shortest_paths/03_floyd_k_loop_bug.py"
+solution = "solutions/15_shortest_paths/03_floyd_k_loop_bug.py"
+check = "checks/15_shortest_paths/03_floyd_k_loop_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】Floyd-Warshall 是阶段动态规划：第 k 阶段允许使用 {0..k} 作为中间中转顶点更新全部点对 (i, j)。",
+  "【关键边界坑】把 k 放在最内层只会用单个中转点做局部松弛，无法串联多跳路径（如 0 -> 2 -> 1 -> 3）。",
+  "【核心步骤】三重循环顺序必须为 for k in range(n): for i in range(n): for j in range(n):；全部完成后检查对角线若存在 dist[i][i] < 0 返回 None。",
+]
+
+[[exercises]]
+id = "l15_04_dag_longest_path"
+title = "补全 DAG 拓扑序线性时间单源最长路"
+module = "F"
+lecture = "L15"
+slide_slug = "l15-shortest-paths-algorithms"
+node_id = "f14-dag-linear-shortest-path"
+textbook_ref = "9.4.4"
+kind = "skeleton"
+path = "exercises/15_shortest_paths/04_dag_longest_path.py"
+solution = "solutions/15_shortest_paths/04_dag_longest_path.py"
+check = "checks/15_shortest_paths/04_dag_longest_path.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】DAG 不存在有向环，按拓扑序单趟松弛即可在 Theta(|V| + |E|) 内精确求解含负权边的单源最长/最短路径（项目关键路径 CPM 基础）。",
+  "【关键边界坑】若图存在环（拓扑排序输出不足 n 个顶点）必须抛出 ValueError；不可达节点保持 -math.inf，且松弛时跳过 dist[u] == -math.inf。",
+  "【核心步骤】dist = [-math.inf] * n; dist[src] = 0.0；按拓扑序 u 枚举出边 (v, w)：若 dist[u] != -math.inf 且 dist[u] + w > dist[v] 则更新 dist[v]。",
+]
+
+[[exercises]]
+id = "l16_01_dsu_path_compression"
+title = "补全并查集路径压缩与按秩合并"
+module = "F"
+lecture = "L16"
+slide_slug = "l16-mst-toposort-and-connectivity"
+node_id = "f18-union-find-dsu-optimizations"
+textbook_ref = "9.5.2"
+kind = "skeleton"
+path = "exercises/16_mst_topo/01_dsu_path_compression.py"
+solution = "solutions/16_mst_topo/01_dsu_path_compression.py"
+check = "checks/16_mst_topo/01_dsu_path_compression.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】路径压缩把查找路径上所有节点的父指针直接改指根节点；按秩合并把低秩树挂到高秩树下，二者结合得摊还 O(alpha(n))。",
+  "【关键边界坑】只有当两棵树根不相同（rx != ry）时才合并并减 1 连通分量数 components；仅当两树秩相等时合并后的根秩才 +1。",
+  "【核心步骤】find 可用迭代两趟（先找 root，再把沿途节点 _parent[cur] 全部直指 root）避免深链递归栈开销。",
+]
+
+[[exercises]]
+id = "l16_02_kruskal_mst_bug"
+title = "修复 Kruskal 未判同连通分量导致成环 Bug"
+module = "F"
+lecture = "L16"
+slide_slug = "l16-mst-toposort-and-connectivity"
+node_id = "f19-kruskal-mst-algorithm"
+textbook_ref = "9.5.3"
+kind = "bugfix"
+path = "exercises/16_mst_topo/02_kruskal_mst_bug.py"
+solution = "solutions/16_mst_topo/02_kruskal_mst_bug.py"
+check = "checks/16_mst_topo/02_kruskal_mst_bug.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】Kruskal 贪心按边权升序扫描，仅纳入连接两个不同连通分量的安全边，直至选满 n - 1 条边。",
+  "【关键边界坑】若直接取排序后的前 n - 1 条边而不使用并查集判环，会在局部三角形里选入冗余环边导致图不连通。",
+  "【核心步骤】for u, v, w in sorted_edges: if dsu.union(u, v): chosen.append((u, v, w)); total += w；结束后若 len(chosen) != n - 1（非连通图，n > 0）返回 None。",
+]
+
+[[exercises]]
+id = "l16_03_kahn_deadlock_check"
+title = "补全 Kahn BFS 拓扑排序与环路死锁诊断"
+module = "F"
+lecture = "L16"
+slide_slug = "l16-mst-toposort-and-connectivity"
+node_id = "f21-kahn-bfs-topological-sort"
+textbook_ref = "9.6.1"
+kind = "skeleton"
+path = "exercises/16_mst_topo/03_kahn_deadlock_check.py"
+solution = "solutions/16_mst_topo/03_kahn_deadlock_check.py"
+check = "checks/16_mst_topo/03_kahn_deadlock_check.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】Kahn 算法持续从队列弹出当前入度为 0 的就绪顶点，并逻辑移除其全部出边（邻接顶点入度减 1）。",
+  "【关键边界坑】存在重边时必须逐条统计入度与逐条减 1（不要用 set 去重边后再减一次）；若最终输出顶点数 < n，说明存在有向环死锁，返回 None。",
+  "【核心步骤】q = deque(i for i in range(n) if indeg[i] == 0)；循环弹出 u 加入 order，枚举邻接 v 减入度至 0 即入队；返回 order if len(order) == n else None。",
+]
+
+[[exercises]]
+id = "quiz_f_graphs"
+title = "模块 F 综合 Quiz：骨干网造价规划与 ETL 调度"
+module = "F"
+lecture = "L16"
+slide_slug = "l16-mst-toposort-and-connectivity"
+node_id = "f19-kruskal-mst-algorithm"
+textbook_ref = "9.4–9.6"
+kind = "quiz"
+path = "exercises/quizzes/quiz_f_graphs.py"
+solution = "solutions/quizzes/quiz_f_graphs.py"
+check = "checks/quizzes/quiz_f_graphs.py"
+timeout_sec = 2.0
+forbidden_calls = []
+hints = [
+  "【思路与不变量】min_backbone_cost 直接对应 Kruskal + DSU 最小生成树总权；schedule_etl_pipeline 对应带最小堆字典序消歧的 Kahn 拓扑排序。",
+  "【关键边界坑】图不连通时 min_backbone_cost 返回 None（n <= 1 返回 0）；存在循环依赖时 schedule_etl_pipeline 返回 None。",
+  "【核心步骤】ETL 调度中把普通 FIFO 队列换成 heapq 最小堆，始终弹出字典序最小且入度为 0 的任务名。",
+]

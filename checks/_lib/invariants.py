@@ -373,3 +373,25 @@ def assert_stable_sorted(
                     message=f"{prefix}排序稳定性被破坏：等值键 {ck} 的相对顺序发生翻转",
                     detail="请确保等值元素维持原有先后次序。",
                 )
+
+
+def assert_valid_topological_order(
+    n: int,
+    edges: list[tuple[int, int]],
+    order: list[int],
+    context: str = "",
+) -> None:
+    """Verify `order` is a permutation of `0..n-1` respecting all directed edges."""
+    prefix = f"[{context}] " if context else ""
+    if len(order) != n or set(order) != set(range(n)):
+        raise CheckFailure(
+            message=f"{prefix}拓扑序列不是 0..{n - 1} 的完整排列：len={len(order)}",
+            detail="请确认无环 DAG 输出包含全部 n 个顶点且无重复。",
+        )
+    pos = {node: idx for idx, node in enumerate(order)}
+    for u, v in edges:
+        if pos[u] >= pos[v]:
+            raise CheckFailure(
+                message=f"{prefix}拓扑序违反有向边约束：{u}（位置 {pos[u]}）未排在 {v}（位置 {pos[v]}）之前",
+                detail="每条有向依赖边 u -> v 必须满足拓扑序中 u 先于 v 出现。",
+            )
