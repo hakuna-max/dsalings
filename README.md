@@ -16,7 +16,7 @@
 要求：Python 3.10 及以上（无需 `pip install` 任何第三方包）。
 
 ```bash
-git clone <repo-url> dsalings
+git clone https://github.com/hakuna-max/dsalings.git
 cd dsalings
 
 # macOS / Linux
